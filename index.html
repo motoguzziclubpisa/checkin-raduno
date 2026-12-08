@@ -523,7 +523,7 @@
         </button>
       </div>
 
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8" id="kpi-container"></div>
+      <div class="grid grid-cols-4 gap-2 md:gap-4 mb-4 md:mb-8" id="kpi-container"></div>
 
       <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 mb-6 flex flex-col md:flex-row gap-4">
         <div class="flex-1">
@@ -540,20 +540,20 @@
         </div>
       </div>
 
-      <div class="bg-white rounded-lg shadow border border-gray-200">
-        <div class="overflow-x-auto" style="max-height: 70vh;">
+      <div class="bg-white rounded-lg shadow border border-gray-200 mb-20">
+        <div class="overflow-x-auto">
           <table class="w-full text-left table-sticky">
             <thead class="text-white text-xs uppercase tracking-wider">
               <tr>
-                <th class="p-3 font-semibold w-12 text-center">Ruolo</th>
+                <th class="p-3 font-semibold text-center">Ruolo</th>
                 <th class="p-3 font-semibold">Nome</th>
-                <th class="p-3 font-semibold">Club</th>
-                <th class="p-3 font-semibold">Città</th>
-                <th class="p-3 font-semibold">Pasti</th>
+                <th class="p-3 font-semibold hidden md:table-cell">Club</th>
+                <th class="p-3 font-semibold hidden md:table-cell">Città</th>
+                <th class="p-3 font-semibold hidden md:table-cell">Pasti</th>
                 <th class="p-3 font-semibold text-center">Maglia</th>
-                <th class="p-3 font-semibold text-center">Visita</th>
-                <th class="p-3 font-semibold text-right">Quota</th>
-                <th class="p-3 font-semibold text-right">Totale</th>
+                <th class="p-3 font-semibold text-center hidden md:table-cell">Visita</th>
+                <th class="p-3 font-semibold text-right hidden md:table-cell">Quota</th>
+                <th class="p-3 font-semibold text-right hidden md:table-cell">Totale</th>
                 <th class="p-3 font-semibold text-center">Pagato</th>
                 <th class="p-3 font-semibold text-center">Pres.</th>
               </tr>
@@ -593,9 +593,7 @@
     // ==========================================
     // CONFIGURAZIONE URL
     // ==========================================
-    // URL del Backend Check-in
     const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwrx5s88EV-zuq1FpCWCaqGiUVoRFioebcNEqM6oSLtCuqNoY6Sv_iEBsxhWhcJZJ4B/exec';
-    // URL del Backend Iscrizioni (per la Dashboard)
     const API_URL_DASHBOARD = 'https://script.google.com/macros/s/AKfycbxuRFVEwSoR0wTWX0DTWAXGfa7WR2MPkrxyD05zzSqwT6LodJ6T5BH-MZwaQKVeUQ1q/exec';
 
     // ==========================================
@@ -606,27 +604,22 @@
     function switchView(view) {
       currentView = view;
       
-      // Aggiorna classi dei tab
       document.getElementById('tab-scanner').classList.remove('active');
       document.getElementById('tab-dashboard').classList.remove('active');
       document.getElementById('tab-' + view).classList.add('active');
 
-      // Mostra/Nascondi viste
       if (view === 'scanner') {
         document.getElementById('view-scanner').classList.remove('hidden');
         document.getElementById('view-dashboard').classList.add('hidden');
-        // Riavvia lo scanner se era stato fermato
         if (!qr.isScanning) {
           qr.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 250, height: 250 } }, onScanSuccess).catch(console.error);
         }
       } else {
         document.getElementById('view-scanner').classList.add('hidden');
         document.getElementById('view-dashboard').classList.remove('hidden');
-        // Ferma la fotocamera per risparmiare batteria
         if (qr.isScanning) {
           qr.stop().catch(console.error);
         }
-        // Carica i dati della dashboard se non presenti
         if (globalDashboardData.length === 0) {
           loadDashboardData();
         }
@@ -671,7 +664,6 @@
       });
     }
 
-    // Inizializza scanner
     qr.start(
       { facingMode: 'environment' },
       { fps: 10, qrbox: { width: 250, height: 250 } },
@@ -1086,21 +1078,21 @@
       });
 
       document.getElementById('kpi-container').innerHTML = `
-        <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 text-center">
-          <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Piloti Iscritti</p>
-          <p class="text-3xl font-bold text-gray-800">${piloti}</p>
+        <div class="bg-white p-2 md:p-4 rounded-lg shadow-sm border border-gray-200 text-center">
+          <p class="text-[10px] md:text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Piloti</p>
+          <p class="text-lg md:text-3xl font-bold text-gray-800">${piloti}</p>
         </div>
-        <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 text-center">
-          <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Passeggeri</p>
-          <p class="text-3xl font-bold text-gray-800">${passeggeri}</p>
+        <div class="bg-white p-2 md:p-4 rounded-lg shadow-sm border border-gray-200 text-center">
+          <p class="text-[10px] md:text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Passeggeri</p>
+          <p class="text-lg md:text-3xl font-bold text-gray-800">${passeggeri}</p>
         </div>
-        <div class="bg-green-50 p-4 rounded-lg shadow-sm border border-green-200 text-center">
-          <p class="text-xs font-bold text-green-700 uppercase tracking-wider mb-1">Incassato</p>
-          <p class="text-3xl font-bold text-green-700">€ ${incassato.toFixed(2).replace('.', ',')}</p>
+        <div class="bg-green-50 p-2 md:p-4 rounded-lg shadow-sm border border-green-200 text-center">
+          <p class="text-[10px] md:text-xs font-bold text-green-700 uppercase tracking-wider mb-1">Incassato</p>
+          <p class="text-lg md:text-3xl font-bold text-green-700">€ ${incassato.toFixed(2).replace('.', ',')}</p>
         </div>
-        <div class="bg-red-50 p-4 rounded-lg shadow-sm border border-red-200 text-center">
-          <p class="text-xs font-bold text-red-700 uppercase tracking-wider mb-1">Da Incassare</p>
-          <p class="text-3xl font-bold text-red-700">€ ${daIncassare.toFixed(2).replace('.', ',')}</p>
+        <div class="bg-red-50 p-2 md:p-4 rounded-lg shadow-sm border border-red-200 text-center">
+          <p class="text-[10px] md:text-xs font-bold text-red-700 uppercase tracking-wider mb-1">Da Incassare</p>
+          <p class="text-lg md:text-3xl font-bold text-red-700">€ ${daIncassare.toFixed(2).replace('.', ',')}</p>
         </div>
       `;
     }
@@ -1136,13 +1128,13 @@
         tr.innerHTML = `
           <td class="p-3 text-center text-gray-500 font-normal">${r.ruolo === 'Pilota' ? 'Pilota' : 'Pass.'}</td>
           <td class="p-3">${nomeVis}</td>
-          <td class="p-3 font-normal text-gray-600">${r.club || '-'}</td>
-          <td class="p-3 font-normal text-gray-600">${r.citta || '-'}</td>
-          <td class="p-3 font-normal text-gray-600 text-xs">${r.pasti || '-'}</td>
+          <td class="p-3 font-normal text-gray-600 hidden md:table-cell">${r.club || '-'}</td>
+          <td class="p-3 font-normal text-gray-600 hidden md:table-cell">${r.citta || '-'}</td>
+          <td class="p-3 font-normal text-gray-600 text-xs hidden md:table-cell">${r.pasti || '-'}</td>
           <td class="p-3 text-center font-bold text-blue-700">${magliaVis}</td>
-          <td class="p-3 text-center text-indigo-700">${visitaVis}</td>
-          <td class="p-3 text-right">€ ${Number(r.quota).toFixed(2).replace('.', ',')}</td>
-          <td class="p-3 text-right text-[#c8102e]">${r.totale !== '' ? '€ ' + Number(r.totale).toFixed(2).replace('.', ',') : ''}</td>
+          <td class="p-3 text-center text-indigo-700 hidden md:table-cell">${visitaVis}</td>
+          <td class="p-3 text-right hidden md:table-cell">€ ${Number(r.quota).toFixed(2).replace('.', ',')}</td>
+          <td class="p-3 text-right text-[#c8102e] hidden md:table-cell">${r.totale !== '' ? '€ ' + Number(r.totale).toFixed(2).replace('.', ',') : ''}</td>
           <td class="p-3 text-center">
             ${r.pagato ? '<span class="inline-block bg-green-100 text-green-800 px-2 py-1 rounded text-xs font-bold">Sì</span>' : '<span class="inline-block bg-red-100 text-red-800 px-2 py-1 rounded text-xs font-bold">No</span>'}
           </td>
