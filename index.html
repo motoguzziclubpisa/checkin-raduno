@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Check-in Raduno Aquile Alfee</title>
+  <title>Raduno Aquile Alfee - Strumenti Organizzatori</title>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,6 +65,31 @@
       color: var(--ink-3);
       margin: 0.5rem 0 0 0;
       font-weight: 500;
+    }
+
+    /* NAV TABS */
+    .nav-tabs {
+      display: flex;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-tab {
+      flex: 1;
+      padding: 1rem;
+      text-align: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-3);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+    }
+    .nav-tab.active {
+      color: var(--red);
+      border-bottom-color: var(--red);
     }
 
     .app-container { max-width: 32rem; margin: 0 auto; padding: 1.25rem; }
@@ -220,7 +245,6 @@
       border-radius: 50%;
     }
 
-    /* ===== BOX PANINO ===== */
     .meal-detail-box {
       margin-top: 0.75rem;
       background: #fffbeb;
@@ -438,17 +462,38 @@
       padding: 0.75rem;
       margin-bottom: 1rem;
     }
+
+    /* CSS per la tabella della dashboard (sticky header) */
+    .table-sticky {
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+    .table-sticky thead th {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      background-color: #1f2937;
+      border-bottom: 2px solid #374151;
+    }
   </style>
 </head>
 
 <body>
 
   <header class="app-header">
-    <h1>Check-in Raduno</h1>
-    <p>Aquile Alfee 2027</p>
+    <h1>Raduno Aquile Alfee</h1>
+    <p>Strumenti Organizzatori</p>
   </header>
 
-  <main class="app-container">
+  <!-- BARRA DI NAVIGAZIONE -->
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="switchView('scanner')" id="tab-scanner">Scanner Ingressi</div>
+    <div class="nav-tab" onclick="switchView('dashboard')" id="tab-dashboard">Dashboard</div>
+  </div>
+
+  <!-- VISTA SCANNER -->
+  <main class="app-container" id="view-scanner">
     
     <div id="scannerBox" class="scanner-box">
       <div id="reader"></div>
@@ -464,6 +509,61 @@
       </div>
     </div>
 
+  </main>
+
+  <!-- VISTA DASHBOARD -->
+  <main class="app-container hidden" id="view-dashboard" style="max-width: 100%;">
+    <!-- Dashboard HTML (Tailwind) -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+      
+      <div class="flex justify-end mb-4">
+        <button onclick="loadDashboardData()" class="bg-gray-800 hover:bg-gray-900 text-white px-4 py-2 rounded-md text-sm font-bold shadow transition flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 21h5v-5"/></svg>
+          Aggiorna Dati
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8" id="kpi-container"></div>
+
+      <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 mb-6 flex flex-col md:flex-row gap-4">
+        <div class="flex-1">
+          <label class="block text-xs font-bold text-gray-500 mb-1 uppercase tracking-wider">Cerca Nome o Club</label>
+          <input type="text" id="dashSearchFilter" oninput="renderDashboardTable()" placeholder="Es. Rossi o Moto Guzzi Pisa" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#c8102e] text-sm">
+        </div>
+        <div class="flex-1">
+          <label class="block text-xs font-bold text-gray-500 mb-1 uppercase tracking-wider">Stato Pagamento</label>
+          <select id="dashPaidFilter" onchange="renderDashboardTable()" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-[#c8102e] text-sm">
+            <option value="all">Tutti</option>
+            <option value="yes">Pagato</option>
+            <option value="no">Da Pagare</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-lg shadow border border-gray-200">
+        <div class="overflow-x-auto" style="max-height: 70vh;">
+          <table class="w-full text-left table-sticky">
+            <thead class="text-white text-xs uppercase tracking-wider">
+              <tr>
+                <th class="p-3 font-semibold w-12 text-center">Ruolo</th>
+                <th class="p-3 font-semibold">Nome</th>
+                <th class="p-3 font-semibold">Club</th>
+                <th class="p-3 font-semibold">Città</th>
+                <th class="p-3 font-semibold">Pasti</th>
+                <th class="p-3 font-semibold text-center">Maglia</th>
+                <th class="p-3 font-semibold text-center">Visita</th>
+                <th class="p-3 font-semibold text-right">Quota</th>
+                <th class="p-3 font-semibold text-right">Totale</th>
+                <th class="p-3 font-semibold text-center">Pagato</th>
+                <th class="p-3 font-semibold text-center">Pres.</th>
+              </tr>
+            </thead>
+            <tbody id="dashTableBody" class="text-sm divide-y divide-gray-100"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="dashLoading" class="text-center py-10 hidden text-gray-500 font-bold">Caricamento dati...</div>
+    </div>
   </main>
 
   <!-- MODALE MODIFICA PASTO -->
@@ -490,10 +590,53 @@
   </div>
 
   <script>
+    // ==========================================
+    // CONFIGURAZIONE URL
+    // ==========================================
+    // URL del Backend Check-in
     const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwrx5s88EV-zuq1FpCWCaqGiUVoRFioebcNEqM6oSLtCuqNoY6Sv_iEBsxhWhcJZJ4B/exec';
+    // URL del Backend Iscrizioni (per la Dashboard)
+    const API_URL_DASHBOARD = 'https://script.google.com/macros/s/AKfycbxuRFVEwSoR0wTWX0DTWAXGfa7WR2MPkrxyD05zzSqwT6LodJ6T5BH-MZwaQKVeUQ1q/exec';
 
+    // ==========================================
+    // GESTIONE SCHEDE (TABS)
+    // ==========================================
+    let currentView = 'scanner';
+
+    function switchView(view) {
+      currentView = view;
+      
+      // Aggiorna classi dei tab
+      document.getElementById('tab-scanner').classList.remove('active');
+      document.getElementById('tab-dashboard').classList.remove('active');
+      document.getElementById('tab-' + view).classList.add('active');
+
+      // Mostra/Nascondi viste
+      if (view === 'scanner') {
+        document.getElementById('view-scanner').classList.remove('hidden');
+        document.getElementById('view-dashboard').classList.add('hidden');
+        // Riavvia lo scanner se era stato fermato
+        if (!qr.isScanning) {
+          qr.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 250, height: 250 } }, onScanSuccess).catch(console.error);
+        }
+      } else {
+        document.getElementById('view-scanner').classList.add('hidden');
+        document.getElementById('view-dashboard').classList.remove('hidden');
+        // Ferma la fotocamera per risparmiare batteria
+        if (qr.isScanning) {
+          qr.stop().catch(console.error);
+        }
+        // Carica i dati della dashboard se non presenti
+        if (globalDashboardData.length === 0) {
+          loadDashboardData();
+        }
+      }
+    }
+
+    // ==========================================
+    // LOGICA SCANNER (CHECK-IN)
+    // ==========================================
     var PANINI = [];
-
     var mealModalCode = '';
     var mealModalName = '';
     var mealModalRole = '';
@@ -514,6 +657,7 @@
           PANINI = txt.split('\n').map(s => s.trim()).filter(s => s.length > 0);
         }
       } catch (e) { console.warn('panini.txt non caricato:', e); }
+      
       if (PANINI.length === 0) {
         PANINI = ['PROSCIUTTO CRUDO E MOZZARELLA', 'PROSCIUTTO COTTO E FORMAGGIO', 'TONNO E POMODORO', 'VEGETARIANO (FORMAGGIO E VERDURE)', 'SALSICCIA E PEPERONI'];
       }
@@ -527,6 +671,7 @@
       });
     }
 
+    // Inizializza scanner
     qr.start(
       { facingMode: 'environment' },
       { fps: 10, qrbox: { width: 250, height: 250 } },
@@ -537,14 +682,12 @@
     });
 
     async function onScanSuccess(decodedText) {
-      if (busy) return;
+      if (busy || currentView !== 'scanner') return;
       const now = Date.now();
       if (decodedText === lastScanned && now - lastScanTime < 3000) return;
       lastScanned = decodedText;
       lastScanTime = now;
       currentCode = decodedText;
-      
-      beep();
       
       try {
         busy = true;
@@ -565,7 +708,6 @@
     async function manualCheckIn() {
       const query = document.getElementById('manualCode').value.trim();
       if (!query || busy) return;
-      beep();
       try {
         busy = true;
         if (query.toUpperCase().startsWith('MGC2027-')) {
@@ -697,68 +839,30 @@
       
       let statusClass, iconType, title;
       
-      if (result.status === 'ready') {
-        statusClass = 'status-ok';
-        iconType = 'ok';
-        title = 'QUOTA VERSATA';
-      } else if (result.status === 'ok') {
-        statusClass = 'status-ok';
-        iconType = 'ok';
-        title = 'INGRESSO REGISTRATO';
-      } else if (result.status === 'not_paid') {
-        statusClass = 'status-error';
-        iconType = 'error';
-        title = 'NON PAGATO';
-      } else if (result.status === 'already_in') {
-        statusClass = 'status-info';
-        iconType = 'clock';
-        title = 'INGRESSO REGISTRATO';
-      } else {
-        statusClass = 'status-neutral';
-        iconType = 'error';
-        title = 'NON TROVATO';
-      }
+      if (result.status === 'ready') { statusClass = 'status-ok'; iconType = 'ok'; title = 'QUOTA VERSATA'; } 
+      else if (result.status === 'ok') { statusClass = 'status-ok'; iconType = 'ok'; title = 'INGRESSO REGISTRATO'; } 
+      else if (result.status === 'not_paid') { statusClass = 'status-error'; iconType = 'error'; title = 'NON PAGATO'; } 
+      else if (result.status === 'already_in') { statusClass = 'status-info'; iconType = 'clock'; title = 'INGRESSO REGISTRATO'; } 
+      else { statusClass = 'status-neutral'; iconType = 'error'; title = 'NON TROVATO'; }
       
       let html = `<div class="${statusClass}">`;
-      
-      html += `<div class="result-header">
-        <div class="result-icon">${getIcon(iconType)}</div>
-        <h2 class="result-title">${title}</h2>`;
-      if (result.name) {
-        html += `<p class="result-name">${result.name}</p>`;
-      }
-      if (result.status === 'already_in' && result.timestamp) {
-        html += `<div class="info-timestamp">Ingresso del ${result.timestamp}</div>`;
-      }
-      if (result.status === 'ok' && result.timestamp) {
-        html += `<div class="info-timestamp success">Ingresso del ${result.timestamp}</div>`;
-      }
-      if (result.total) {
-        html += `<p class="result-total">Totale: <strong>${Number(result.total).toFixed(2).replace('.', ',')} €</strong></p>`;
-      }
+      html += `<div class="result-header"><div class="result-icon">${getIcon(iconType)}</div><h2 class="result-title">${title}</h2>`;
+      if (result.name) html += `<p class="result-name">${result.name}</p>`;
+      if (result.status === 'already_in' && result.timestamp) html += `<div class="info-timestamp">Ingresso del ${result.timestamp}</div>`;
+      if (result.status === 'ok' && result.timestamp) html += `<div class="info-timestamp success">Ingresso del ${result.timestamp}</div>`;
+      if (result.total) html += `<p class="result-total">Totale: <strong>${Number(result.total).toFixed(2).replace('.', ',')} €</strong></p>`;
       html += `</div>`;
       
       if (result.status === 'ready' || result.status === 'ok' || result.status === 'already_in' || result.status === 'not_paid') {
         html += `<div class="result-details">`;
-        
         html += renderOrderInfo(result);
-
         const baseCode = (result.baseCode || currentCode || '').replace(/-P$/, '');
         
         if (result.pilotDetails) {
-          html += `<div class="person-block">`;
-          html += `<div class="person-title">Pilota</div>`;
-          
-          if (result.pilotDetails.moto) {
-            html += `<div class="detail-row"><span class="detail-label">Moto</span><span class="detail-value">${result.pilotDetails.moto}</span></div>`;
-          }
-          if (result.pilotDetails.citta) {
-            html += `<div class="detail-row"><span class="detail-label">Città</span><span class="detail-value">${result.pilotDetails.citta}</span></div>`;
-          }
-          if (result.pilotDetails.club) {
-            html += `<div class="detail-row"><span class="detail-label">Club</span><span class="detail-value">${result.pilotDetails.club}</span></div>`;
-          }
-          
+          html += `<div class="person-block"><div class="person-title">Pilota</div>`;
+          if (result.pilotDetails.moto) html += `<div class="detail-row"><span class="detail-label">Moto</span><span class="detail-value">${result.pilotDetails.moto}</span></div>`;
+          if (result.pilotDetails.citta) html += `<div class="detail-row"><span class="detail-label">Città</span><span class="detail-value">${result.pilotDetails.citta}</span></div>`;
+          if (result.pilotDetails.club) html += `<div class="detail-row"><span class="detail-label">Club</span><span class="detail-value">${result.pilotDetails.club}</span></div>`;
           html += `<div style="height:0.5rem;"></div>`;
           
           if (result.pilotDetails.hasMeals) {
@@ -768,21 +872,14 @@
           } else {
             html += `<p style="font-size:0.875rem; color:var(--ink-3); font-style:italic; margin:0;">Nessun pasto prenotato</p>`;
           }
-          
           html += renderMealDetail(result.pilotDetails, 'Pilota', baseCode, result.name || '');
-          
-          if (result.pilotDetails.shirt) {
-            html += `<div class="detail-row" style="margin-top:0.5rem;"><span class="detail-label">Taglia Maglietta</span><span class="detail-value">${result.pilotDetails.shirt}</span></div>`;
-          }
-          if (result.pilotDetails.intolleranze) {
-            html += `<div class="dietary-box"><strong>Intolleranze / Esigenze</strong>${result.pilotDetails.intolleranze}</div>`;
-          }
+          if (result.pilotDetails.shirt) html += `<div class="detail-row" style="margin-top:0.5rem;"><span class="detail-label">Taglia Maglietta</span><span class="detail-value">${result.pilotDetails.shirt}</span></div>`;
+          if (result.pilotDetails.intolleranze) html += `<div class="dietary-box"><strong>Intolleranze / Esigenze</strong>${result.pilotDetails.intolleranze}</div>`;
           html += `</div>`;
         }
         
         if (result.passengerDetails && result.passengerName) {
-          html += `<div class="person-block">`;
-          html += `<div class="person-title">Passeggero</div>`;
+          html += `<div class="person-block"><div class="person-title">Passeggero</div>`;
           html += `<p style="font-size:1.125rem; font-weight:700; color:var(--ink); margin:0 0 0.75rem 0;">${result.passengerName}</p>`;
           if (result.passengerDetails.hasMeals) {
             html += `<ul class="meal-list">`;
@@ -791,32 +888,22 @@
           } else {
             html += `<p style="font-size:0.875rem; color:var(--ink-3); font-style:italic; margin:0;">Nessun pasto prenotato</p>`;
           }
-          
           html += renderMealDetail(result.passengerDetails, 'Passeggero', baseCode + '-P', result.passengerName || '');
-          
-          if (result.passengerDetails.shirt) {
-            html += `<div class="detail-row" style="margin-top:0.5rem;"><span class="detail-label">Taglia Maglietta</span><span class="detail-value">${result.passengerDetails.shirt}</span></div>`;
-          }
-          if (result.passengerDetails.intolleranze) {
-            html += `<div class="dietary-box"><strong>Intolleranze / Esigenze</strong>${result.passengerDetails.intolleranze}</div>`;
-          }
+          if (result.passengerDetails.shirt) html += `<div class="detail-row" style="margin-top:0.5rem;"><span class="detail-label">Taglia Maglietta</span><span class="detail-value">${result.passengerDetails.shirt}</span></div>`;
+          if (result.passengerDetails.intolleranze) html += `<div class="dietary-box"><strong>Intolleranze / Esigenze</strong>${result.passengerDetails.intolleranze}</div>`;
           html += `</div>`;
         }
-        
         html += `</div>`;
       }
       
       html += `<div class="result-actions">`;
-      
       if (result.status === 'ready') {
         html += `<button id="confirmBtn" onclick="confermaIngresso()" class="btn-action btn-confirm">Conferma Ingresso</button>`;
         html += `<button onclick="resetScanner()" class="btn-action btn-cancel">Annulla</button>`;
       } else {
         html += `<button onclick="resetScanner()" class="btn-action btn-next">Scansiona Prossimo</button>`;
       }
-      
-      html += `</div>`;
-      html += `</div>`;
+      html += `</div></div>`;
       
       box.innerHTML = html;
       
@@ -847,16 +934,9 @@
       if (result.status === 'not_found') {
         box.innerHTML = `
           <div class="status-neutral">
-            <div class="result-header">
-              ${getIcon('error')}
-              <h2 class="result-title">NON TROVATO</h2>
-            </div>
-            <div class="result-details" style="text-align:center;">
-              <p style="color:var(--ink-2);">${result.message}</p>
-            </div>
-            <div class="result-actions">
-              <button onclick="resetScanner()" class="btn-action btn-next">Riprova</button>
-            </div>
+            <div class="result-header">${getIcon('error')}<h2 class="result-title">NON TROVATO</h2></div>
+            <div class="result-details" style="text-align:center;"><p style="color:var(--ink-2);">${result.message}</p></div>
+            <div class="result-actions"><button onclick="resetScanner()" class="btn-action btn-next">Riprova</button></div>
           </div>
         `;
         return;
@@ -865,27 +945,17 @@
       if (result.status === 'list') {
         let html = `<div style="padding: 1.5rem;">`;
         html += `<h2 class="search-results-title">Trovati ${result.results.length} iscritti</h2>`;
-        
         result.results.forEach(r => {
           const statoClass = r.paid ? 'paid' : 'not-paid';
           const statoText = r.paid ? (r.alreadyIn ? 'Presente' : 'Pagato') : 'Non pagato';
-          
           html += `
             <button onclick="verificaDaLista('${r.code}')" class="search-item">
-              <div>
-                <p class="search-item-name">${r.name}</p>
-                <p class="search-item-status ${statoClass}">${statoText}</p>
-              </div>
-              <div style="text-align:right;">
-                <p style="font-size:0.65rem; text-transform:uppercase; color:var(--ink-3); margin:0;">Totale</p>
-                <p class="search-item-price">${Number(r.total).toFixed(2).replace('.', ',')} €</p>
-              </div>
+              <div><p class="search-item-name">${r.name}</p><p class="search-item-status ${statoClass}">${statoText}</p></div>
+              <div style="text-align:right;"><p style="font-size:0.65rem; text-transform:uppercase; color:var(--ink-3); margin:0;">Totale</p><p class="search-item-price">${Number(r.total).toFixed(2).replace('.', ',')} €</p></div>
             </button>
           `;
         });
-        
-        html += `<button onclick="resetScanner()" class="btn-action btn-cancel" style="margin-top:1rem;">Annulla</button>`;
-        html += `</div>`;
+        html += `<button onclick="resetScanner()" class="btn-action btn-cancel" style="margin-top:1rem;">Annulla</button></div>`;
         box.innerHTML = html;
       }
     }
@@ -901,16 +971,9 @@
       
       box.innerHTML = `
         <div class="status-error">
-          <div class="result-header">
-            ${getIcon('error')}
-            <h2 class="result-title">ERRORE</h2>
-          </div>
-          <div class="result-details" style="text-align:center;">
-            <p style="color:var(--ink-2);">${msg}</p>
-          </div>
-          <div class="result-actions">
-            <button onclick="resetScanner()" class="btn-action btn-next">Riprova</button>
-          </div>
+          <div class="result-header">${getIcon('error')}<h2 class="result-title">ERRORE</h2></div>
+          <div class="result-details" style="text-align:center;"><p style="color:var(--ink-2);">${msg}</p></div>
+          <div class="result-actions"><button onclick="resetScanner()" class="btn-action btn-next">Riprova</button></div>
         </div>
       `;
     }
@@ -925,19 +988,6 @@
       currentCode = '';
       busy = false;
     }
-
-    function beep() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        osc.connect(ctx.destination);
-        osc.frequency.value = 1200;
-        osc.start();
-        setTimeout(() => osc.stop(), 100);
-      } catch (e) {}
-    }
-
-    // ===== MODALE MODIFICA PASTO =====
 
     function openMealModal(code, name, role, oldPanino) {
       mealModalCode = code;
@@ -965,17 +1015,8 @@
       const btn = document.getElementById('mealModalConfirm');
 
       errBox.classList.add('hidden');
-
-      if (!nuovoPanino) {
-        errBox.textContent = 'Seleziona il panino.';
-        errBox.classList.remove('hidden');
-        return;
-      }
-
-      if (nuovoPanino === mealModalOldPanino) {
-        closeMealModal();
-        return;
-      }
+      if (!nuovoPanino) { errBox.textContent = 'Seleziona il panino.'; errBox.classList.remove('hidden'); return; }
+      if (nuovoPanino === mealModalOldPanino) { closeMealModal(); return; }
 
       btn.disabled = true;
       btn.textContent = 'Salvataggio...';
@@ -984,11 +1025,7 @@
         const response = await fetch(WEB_APP_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'updateMeal',
-            code: mealModalCode,
-            panino: nuovoPanino
-          })
+          body: JSON.stringify({ action: 'updateMeal', code: mealModalCode, panino: nuovoPanino })
         });
         const result = await response.json();
 
@@ -1009,6 +1046,115 @@
       }
     }
 
+    // ==========================================
+    // LOGICA DASHBOARD
+    // ==========================================
+    let globalDashboardData = [];
+
+    async function loadDashboardData() {
+      document.getElementById('dashLoading').classList.remove('hidden');
+      document.getElementById('dashTableBody').innerHTML = '';
+      
+      try {
+        const res = await fetch(API_URL_DASHBOARD + '?action=dashboard&t=' + new Date().getTime(), { cache: 'no-store' });
+        const json = await res.json();
+        
+        if (json.ok) {
+          globalDashboardData = json.data;
+          calculateDashboardKPI();
+          renderDashboardTable();
+        } else {
+          alert('Errore dal server: ' + json.message);
+        }
+      } catch (e) {
+        alert('Errore di connessione per la Dashboard. Controlla la rete.');
+      } finally {
+        document.getElementById('dashLoading').classList.add('hidden');
+      }
+    }
+
+    function calculateDashboardKPI() {
+      let piloti = 0, passeggeri = 0, incassato = 0, daIncassare = 0;
+      
+      globalDashboardData.forEach(r => {
+        if (r.ruolo === 'Pilota') {
+          piloti++;
+          if (r.pagato) incassato += Number(r.totale) || 0;
+          else daIncassare += Number(r.totale) || 0;
+        }
+        if (r.ruolo === 'Passeggero') passeggeri++;
+      });
+
+      document.getElementById('kpi-container').innerHTML = `
+        <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 text-center">
+          <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Piloti Iscritti</p>
+          <p class="text-3xl font-bold text-gray-800">${piloti}</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 text-center">
+          <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Passeggeri</p>
+          <p class="text-3xl font-bold text-gray-800">${passeggeri}</p>
+        </div>
+        <div class="bg-green-50 p-4 rounded-lg shadow-sm border border-green-200 text-center">
+          <p class="text-xs font-bold text-green-700 uppercase tracking-wider mb-1">Incassato</p>
+          <p class="text-3xl font-bold text-green-700">€ ${incassato.toFixed(2).replace('.', ',')}</p>
+        </div>
+        <div class="bg-red-50 p-4 rounded-lg shadow-sm border border-red-200 text-center">
+          <p class="text-xs font-bold text-red-700 uppercase tracking-wider mb-1">Da Incassare</p>
+          <p class="text-3xl font-bold text-red-700">€ ${daIncassare.toFixed(2).replace('.', ',')}</p>
+        </div>
+      `;
+    }
+
+    function renderDashboardTable() {
+      const search = document.getElementById('dashSearchFilter').value.toLowerCase();
+      const paidState = document.getElementById('dashPaidFilter').value;
+      const tbody = document.getElementById('dashTableBody');
+      
+      tbody.innerHTML = '';
+
+      const filtered = globalDashboardData.filter(r => {
+        const matchName = r.nome.toLowerCase().includes(search) || (r.club && r.club.toLowerCase().includes(search));
+        let matchPaid = true;
+        if (paidState === 'yes') matchPaid = r.pagato;
+        if (paidState === 'no') matchPaid = !r.pagato;
+        return matchName && (paidState === 'all' ? true : matchPaid);
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="11" class="text-center py-6 text-gray-500">Nessun risultato trovato.</td></tr>';
+        return;
+      }
+
+      filtered.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.className = r.ruolo === 'Passeggero' ? 'italic text-gray-500 bg-gray-50 hover:bg-gray-100 transition' : 'font-bold text-gray-800 hover:bg-gray-50 transition';
+        
+        const nomeVis = r.ruolo === 'Passeggero' ? '↳ ' + r.nome : r.nome;
+        const magliaVis = (r.maglietta && r.maglietta !== 'no') ? r.maglietta : '-';
+        const visitaVis = r.visita || '-';
+        
+        tr.innerHTML = `
+          <td class="p-3 text-center text-gray-500 font-normal">${r.ruolo === 'Pilota' ? 'Pilota' : 'Pass.'}</td>
+          <td class="p-3">${nomeVis}</td>
+          <td class="p-3 font-normal text-gray-600">${r.club || '-'}</td>
+          <td class="p-3 font-normal text-gray-600">${r.citta || '-'}</td>
+          <td class="p-3 font-normal text-gray-600 text-xs">${r.pasti || '-'}</td>
+          <td class="p-3 text-center font-bold text-blue-700">${magliaVis}</td>
+          <td class="p-3 text-center text-indigo-700">${visitaVis}</td>
+          <td class="p-3 text-right">€ ${Number(r.quota).toFixed(2).replace('.', ',')}</td>
+          <td class="p-3 text-right text-[#c8102e]">${r.totale !== '' ? '€ ' + Number(r.totale).toFixed(2).replace('.', ',') : ''}</td>
+          <td class="p-3 text-center">
+            ${r.pagato ? '<span class="inline-block bg-green-100 text-green-800 px-2 py-1 rounded text-xs font-bold">Sì</span>' : '<span class="inline-block bg-red-100 text-red-800 px-2 py-1 rounded text-xs font-bold">No</span>'}
+          </td>
+          <td class="p-3 text-center">
+            ${r.presente ? '<span class="inline-block bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs font-bold">Sì</span>' : '<span class="text-gray-300">-</span>'}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Inizializzazione
     loadMealLists();
   </script>
 </body>
