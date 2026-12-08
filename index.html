@@ -67,7 +67,6 @@
       font-weight: 500;
     }
 
-    /* NAV TABS */
     .nav-tabs {
       display: flex;
       background: #ffffff;
@@ -463,18 +462,117 @@
       margin-bottom: 1rem;
     }
 
-    /* CSS per la tabella della dashboard (sticky header) */
-    .table-sticky {
+    /* =========================================================
+       DASHBOARD: tabella con header fisso e body scrollabile
+       ========================================================= */
+    .dash-table-wrapper {
+      display: flex;
+      flex-direction: column;
+      height: 70vh; /* Altezza del "riquadro" della tabella */
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .dash-table-header {
+      flex-shrink: 0;
+      overflow: hidden;
+      background: #1f2937;
+    }
+
+    .dash-table-body {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      position: relative;
+    }
+
+    .dash-table-wrapper table {
+      width: 100%;
+      min-width: 1100px; /* Forza lo scroll orizzontale su mobile */
       border-collapse: separate;
       border-spacing: 0;
+      table-layout: fixed;
     }
-    .table-sticky thead th {
-      position: -webkit-sticky;
+
+    .dash-table-wrapper th,
+    .dash-table-wrapper td {
+      padding: 10px 8px;
+      font-size: 13px;
+      text-align: left;
+      vertical-align: middle;
+      box-sizing: border-box;
+    }
+
+    .dash-table-wrapper th {
+      background: #1f2937;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 2px solid #374151;
+      white-space: nowrap;
+    }
+
+    .dash-table-wrapper th.col-ruolo   { width: 70px; text-align: center; }
+    .dash-table-wrapper th.col-nome    { width: 200px; }
+    .dash-table-wrapper th.col-club    { width: 150px; }
+    .dash-table-wrapper th.col-citta   { width: 110px; }
+    .dash-table-wrapper th.col-pasti   { width: 200px; }
+    .dash-table-wrapper th.col-maglia  { width: 70px; text-align: center; }
+    .dash-table-wrapper th.col-visita  { width: 130px; text-align: center; }
+    .dash-table-wrapper th.col-quota   { width: 80px; text-align: right; }
+    .dash-table-wrapper th.col-totale  { width: 90px; text-align: right; }
+    .dash-table-wrapper th.col-pagato  { width: 70px; text-align: center; }
+    .dash-table-wrapper th.col-pres    { width: 70px; text-align: center; }
+
+    .dash-table-wrapper td.col-ruolo   { text-align: center; color: #6b7280; }
+    .dash-table-wrapper td.col-maglia  { text-align: center; font-weight: 700; color: #1d4ed8; }
+    .dash-table-wrapper td.col-visita  { text-align: center; color: #4338ca; }
+    .dash-table-wrapper td.col-quota   { text-align: right; }
+    .dash-table-wrapper td.col-totale  { text-align: right; color: #c8102e; font-weight: 700; }
+    .dash-table-wrapper td.col-pagato  { text-align: center; }
+    .dash-table-wrapper td.col-pres    { text-align: center; }
+
+    .dash-table-wrapper tbody tr {
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .dash-table-wrapper tbody tr:hover {
+      background: #f9fafb;
+    }
+    .dash-table-wrapper tbody tr.row-passeggero {
+      font-style: italic;
+      color: #6b7280;
+      background: #fafafa;
+    }
+    .dash-table-wrapper tbody tr.row-passeggero td.col-nome {
+      padding-left: 2rem;
+    }
+
+    /* Ombre ai bordi che indicano "c'è contenuto sopra/sotto" */
+    .scroll-shadow-top::before {
+      content: '';
       position: sticky;
       top: 0;
-      z-index: 9999;
-      background-color: #1f2937;
-      border-bottom: 2px solid #374151;
+      display: block;
+      height: 0;
+      box-shadow: inset 0 12px 12px -12px rgba(0,0,0,0.4);
+      z-index: 5;
+      pointer-events: none;
+    }
+    .scroll-shadow-bottom::after {
+      content: '';
+      position: sticky;
+      bottom: 0;
+      display: block;
+      height: 0;
+      box-shadow: inset 0 -12px 12px -12px rgba(0,0,0,0.4);
+      z-index: 5;
+      pointer-events: none;
     }
   </style>
 </head>
@@ -513,7 +611,6 @@
 
   <!-- VISTA DASHBOARD -->
   <main class="app-container hidden" id="view-dashboard" style="max-width: 100%;">
-    <!-- Dashboard HTML (Tailwind) -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
       
       <div class="flex justify-end mb-4">
@@ -523,8 +620,10 @@
         </button>
       </div>
 
+      <!-- KPI Cards -->
       <div class="grid grid-cols-4 gap-2 md:gap-4 mb-4 md:mb-8" id="kpi-container"></div>
 
+      <!-- Filtri -->
       <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 mb-6 flex flex-col md:flex-row gap-4">
         <div class="flex-1">
           <label class="block text-xs font-bold text-gray-500 mb-1 uppercase tracking-wider">Cerca Nome o Club</label>
@@ -540,28 +639,39 @@
         </div>
       </div>
 
-      <div class="bg-white rounded-lg shadow border border-gray-200 mb-20">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left table-sticky">
-            <thead class="text-white text-xs uppercase tracking-wider">
+      <!-- Tabella con header fisso + body scrollabile -->
+      <div class="dash-table-wrapper mb-8">
+        
+        <!-- HEADER (solo titoli, sempre visibile) -->
+        <div class="dash-table-header" id="dashHeaderWrapper">
+          <table>
+            <thead>
               <tr>
-                <th class="p-3 font-semibold text-center">Ruolo</th>
-                <th class="p-3 font-semibold">Nome</th>
-                <th class="p-3 font-semibold hidden md:table-cell">Club</th>
-                <th class="p-3 font-semibold hidden md:table-cell">Città</th>
-                <th class="p-3 font-semibold hidden md:table-cell">Pasti</th>
-                <th class="p-3 font-semibold text-center">Maglia</th>
-                <th class="p-3 font-semibold text-center hidden md:table-cell">Visita</th>
-                <th class="p-3 font-semibold text-right hidden md:table-cell">Quota</th>
-                <th class="p-3 font-semibold text-right hidden md:table-cell">Totale</th>
-                <th class="p-3 font-semibold text-center">Pagato</th>
-                <th class="p-3 font-semibold text-center">Pres.</th>
+                <th class="col-ruolo">Ruolo</th>
+                <th class="col-nome">Nome</th>
+                <th class="col-club">Club</th>
+                <th class="col-citta">Città</th>
+                <th class="col-pasti">Pasti</th>
+                <th class="col-maglia">Maglia</th>
+                <th class="col-visita">Visita</th>
+                <th class="col-quota">Quota</th>
+                <th class="col-totale">Totale</th>
+                <th class="col-pagato">Pagato</th>
+                <th class="col-pres">Pres.</th>
               </tr>
             </thead>
-            <tbody id="dashTableBody" class="text-sm divide-y divide-gray-100"></tbody>
           </table>
         </div>
+
+        <!-- BODY (scrollabile dentro il riquadro) -->
+        <div class="dash-table-body" id="dashBodyWrapper" onscroll="syncDashScroll()">
+          <table>
+            <tbody id="dashTableBody"></tbody>
+          </table>
+        </div>
+
       </div>
+
       <div id="dashLoading" class="text-center py-10 hidden text-gray-500 font-bold">Caricamento dati...</div>
     </div>
   </main>
@@ -1043,6 +1153,30 @@
     // ==========================================
     let globalDashboardData = [];
 
+    // Sincronizza lo scroll orizzontale tra header e body
+    function syncDashScroll() {
+      const body = document.getElementById('dashBodyWrapper');
+      const header = document.getElementById('dashHeaderWrapper');
+      if (body && header) {
+        header.scrollLeft = body.scrollLeft;
+      }
+      updateScrollShadows();
+    }
+
+    // Mostra/nasconde le ombre ai bordi in base allo scroll
+    function updateScrollShadows() {
+      const body = document.getElementById('dashBodyWrapper');
+      if (!body) return;
+      const isAtTop = body.scrollTop <= 2;
+      const isAtBottom = body.scrollTop + body.clientHeight >= body.scrollHeight - 2;
+      
+      if (isAtTop) body.classList.remove('scroll-shadow-top');
+      else body.classList.add('scroll-shadow-top');
+      
+      if (isAtBottom) body.classList.remove('scroll-shadow-bottom');
+      else body.classList.add('scroll-shadow-bottom');
+    }
+
     async function loadDashboardData() {
       document.getElementById('dashLoading').classList.remove('hidden');
       document.getElementById('dashTableBody').innerHTML = '';
@@ -1055,6 +1189,8 @@
           globalDashboardData = json.data;
           calculateDashboardKPI();
           renderDashboardTable();
+          // Dopo il rendering, aggiorna le ombre
+          setTimeout(updateScrollShadows, 50);
         } else {
           alert('Errore dal server: ' + json.message);
         }
@@ -1113,33 +1249,33 @@
       });
 
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="11" class="text-center py-6 text-gray-500">Nessun risultato trovato.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center; padding: 24px; color: #6b7280;">Nessun risultato trovato.</td></tr>';
         return;
       }
 
       filtered.forEach(r => {
         const tr = document.createElement('tr');
-        tr.className = r.ruolo === 'Passeggero' ? 'italic text-gray-500 bg-gray-50 hover:bg-gray-100 transition' : 'font-bold text-gray-800 hover:bg-gray-50 transition';
+        if (r.ruolo === 'Passeggero') tr.className = 'row-passeggero';
         
         const nomeVis = r.ruolo === 'Passeggero' ? '↳ ' + r.nome : r.nome;
         const magliaVis = (r.maglietta && r.maglietta !== 'no') ? r.maglietta : '-';
         const visitaVis = r.visita || '-';
         
         tr.innerHTML = `
-          <td class="p-3 text-center text-gray-500 font-normal">${r.ruolo === 'Pilota' ? 'Pilota' : 'Pass.'}</td>
-          <td class="p-3">${nomeVis}</td>
-          <td class="p-3 font-normal text-gray-600 hidden md:table-cell">${r.club || '-'}</td>
-          <td class="p-3 font-normal text-gray-600 hidden md:table-cell">${r.citta || '-'}</td>
-          <td class="p-3 font-normal text-gray-600 text-xs hidden md:table-cell">${r.pasti || '-'}</td>
-          <td class="p-3 text-center font-bold text-blue-700">${magliaVis}</td>
-          <td class="p-3 text-center text-indigo-700 hidden md:table-cell">${visitaVis}</td>
-          <td class="p-3 text-right hidden md:table-cell">€ ${Number(r.quota).toFixed(2).replace('.', ',')}</td>
-          <td class="p-3 text-right text-[#c8102e] hidden md:table-cell">${r.totale !== '' ? '€ ' + Number(r.totale).toFixed(2).replace('.', ',') : ''}</td>
-          <td class="p-3 text-center">
-            ${r.pagato ? '<span class="inline-block bg-green-100 text-green-800 px-2 py-1 rounded text-xs font-bold">Sì</span>' : '<span class="inline-block bg-red-100 text-red-800 px-2 py-1 rounded text-xs font-bold">No</span>'}
+          <td class="col-ruolo">${r.ruolo === 'Pilota' ? 'Pilota' : 'Pass.'}</td>
+          <td class="col-nome">${nomeVis}</td>
+          <td class="col-club">${r.club || '-'}</td>
+          <td class="col-citta">${r.citta || '-'}</td>
+          <td class="col-pasti" style="font-size:11px;">${r.pasti || '-'}</td>
+          <td class="col-maglia">${magliaVis}</td>
+          <td class="col-visita">${visitaVis}</td>
+          <td class="col-quota">€ ${Number(r.quota).toFixed(2).replace('.', ',')}</td>
+          <td class="col-totale">${r.totale !== '' ? '€ ' + Number(r.totale).toFixed(2).replace('.', ',') : ''}</td>
+          <td class="col-pagato">
+            ${r.pagato ? '<span style="display:inline-block;background:#dcfce7;color:#166534;padding:2px 6px;border-radius:4px;font-size:11px;font-weight:700;">Sì</span>' : '<span style="display:inline-block;background:#fee2e2;color:#991b1b;padding:2px 6px;border-radius:4px;font-size:11px;font-weight:700;">No</span>'}
           </td>
-          <td class="p-3 text-center">
-            ${r.presente ? '<span class="inline-block bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs font-bold">Sì</span>' : '<span class="text-gray-300">-</span>'}
+          <td class="col-pres">
+            ${r.presente ? '<span style="display:inline-block;background:#dbeafe;color:#1e40af;padding:2px 6px;border-radius:4px;font-size:11px;font-weight:700;">Sì</span>' : '<span style="color:#d1d5db;">-</span>'}
           </td>
         `;
         tbody.appendChild(tr);
