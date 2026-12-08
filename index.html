@@ -20,7 +20,6 @@
       --ink-3: #737373;
       --paper: #f8f6f2;
       --line: #e5e5e5;
-      
       --success: #16a34a;
       --success-bg: #f0fdf4;
       --info: #2563eb;
@@ -38,542 +37,171 @@
       font-family: 'Barlow', sans-serif;
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
-      margin: 0;
-      padding: 0;
+      margin: 0; padding: 0;
       -webkit-user-select: none; user-select: none;
     }
     h1, h2, h3, .condensed { font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.01em; }
 
-    .app-header {
-      background: #ffffff;
-      border-top: 6px solid var(--red);
-      border-bottom: 1px solid var(--line);
-      padding: 1.5rem 1.25rem;
-      text-align: center;
-    }
-    .app-header h1 {
-      font-size: 1.875rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      margin: 0;
-      line-height: 1;
-    }
-    .app-header p {
-      font-size: 0.75rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--ink-3);
-      margin: 0.5rem 0 0 0;
-      font-weight: 500;
-    }
+    .app-header { background: #fff; border-top: 6px solid var(--red); border-bottom: 1px solid var(--line); padding: 1.5rem 1.25rem; text-align: center; }
+    .app-header h1 { font-size: 1.875rem; font-weight: 700; text-transform: uppercase; margin: 0; line-height: 1; }
+    .app-header p { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-3); margin: 0.5rem 0 0 0; font-weight: 500; }
 
-    .nav-tabs {
-      display: flex;
-      background: #ffffff;
-      border-bottom: 1px solid var(--line);
-    }
-    .nav-tab {
-      flex: 1;
-      padding: 1rem;
-      text-align: center;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.125rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-3);
-      cursor: pointer;
-      border-bottom: 3px solid transparent;
-      transition: all 0.2s;
-    }
-    .nav-tab.active {
-      color: var(--red);
-      border-bottom-color: var(--red);
-    }
+    .nav-tabs { display: flex; background: #fff; border-bottom: 1px solid var(--line); }
+    .nav-tab { flex: 1; padding: 1rem; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-size: 1.125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-3); cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.2s; }
+    .nav-tab.active { color: var(--red); border-bottom-color: var(--red); }
 
     .app-container { max-width: 32rem; margin: 0 auto; padding: 1.25rem; }
-
-    .scanner-box {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      padding: 0.75rem;
-      margin-bottom: 1.25rem;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-    }
+    .scanner-box { background: #fff; border: 1px solid var(--line); padding: 0.75rem; margin-bottom: 1.25rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
     #reader { width: 100%; }
     #reader video { border-radius: 2px; }
 
-    .manual-box {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      padding: 1.25rem;
-      margin-bottom: 1.25rem;
-    }
-    .manual-label {
-      font-size: 0.6875rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-2);
-      display: block;
-      margin-bottom: 0.75rem;
-    }
+    .manual-box { background: #fff; border: 1px solid var(--line); padding: 1.25rem; margin-bottom: 1.25rem; }
+    .manual-label { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); display: block; margin-bottom: 0.75rem; }
     .manual-input-group { display: flex; gap: 0.5rem; }
-    .manual-input {
-      flex: 1;
-      background: #ffffff;
-      border: 1px solid var(--line);
-      padding: 0.875rem 1rem;
-      font-size: 1rem;
-      color: var(--ink);
-      font-family: 'Barlow', sans-serif;
-      text-transform: uppercase;
-      border-radius: 0;
-    }
-    .manual-input:focus {
-      outline: none;
-      border-color: var(--red);
-      box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.08);
-    }
-    .btn-search {
-      background: var(--ink);
-      color: #ffffff;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0 1.5rem;
-      border: none;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
+    .manual-input { flex: 1; background: #fff; border: 1px solid var(--line); padding: 0.875rem 1rem; font-size: 1rem; color: var(--ink); font-family: 'Barlow', sans-serif; text-transform: uppercase; border-radius: 0; }
+    .manual-input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(200,16,46,0.08); }
+    .btn-search { background: var(--ink); color: #fff; font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0 1.5rem; border: none; cursor: pointer; transition: background 0.15s; }
     .btn-search:hover { background: var(--red); }
 
-    .result-box {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      margin-bottom: 1.25rem;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-      overflow: hidden;
-    }
-    .result-header {
-      padding: 2rem 1.5rem;
-      text-align: center;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
+    .result-box { background: #fff; border: 1px solid var(--line); margin-bottom: 1.25rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); overflow: hidden; }
+    .result-header { padding: 2rem 1.5rem; text-align: center; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .result-icon { margin-bottom: 1rem; }
-    .result-title {
-      font-size: 2.5rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      margin: 0;
-      line-height: 1;
-      letter-spacing: 0.02em;
-    }
-    .result-name {
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: var(--ink-2);
-      margin: 0.75rem 0 0 0;
-    }
-    .result-total {
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--ink-3);
-      margin: 0.25rem 0 0 0;
-    }
-    
+    .result-title { font-size: 2.5rem; font-weight: 800; text-transform: uppercase; margin: 0; line-height: 1; letter-spacing: 0.02em; }
+    .result-name { font-size: 1.25rem; font-weight: 600; color: var(--ink-2); margin: 0.75rem 0 0 0; }
+    .result-total { font-size: 1rem; font-weight: 500; color: var(--ink-3); margin: 0.25rem 0 0 0; }
     .status-ok .result-header { border-left: 6px solid var(--success); background: var(--success-bg); }
     .status-ok .result-title { color: var(--success); }
     .status-ok .result-icon { color: var(--success); }
-    
     .status-info .result-header { border-left: 6px solid var(--info); background: var(--info-bg); }
     .status-info .result-title { color: var(--info); }
     .status-info .result-icon { color: var(--info); }
-    
     .status-warning .result-header { border-left: 6px solid var(--warning); background: var(--warning-bg); }
     .status-warning .result-title { color: var(--warning); }
-    
     .status-error .result-header { border-left: 6px solid var(--error); background: var(--error-bg); }
     .status-error .result-title { color: var(--error); }
-
     .status-neutral .result-header { border-left: 6px solid var(--neutral); background: var(--neutral-bg); }
     .status-neutral .result-title { color: var(--neutral); }
 
     .result-details { padding: 1.5rem; }
-    .person-block {
-      margin-bottom: 1.5rem;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 1.5rem;
-    }
+    .person-block { margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); padding-bottom: 1.5rem; }
     .person-block:last-child { margin-bottom: 0; border-bottom: none; padding-bottom: 0; }
-    .person-title {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.125rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin: 0 0 0.75rem 0;
-      border-bottom: 2px solid var(--line);
-      padding-bottom: 0.5rem;
-      display: inline-block;
-    }
+    .person-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1.125rem; font-weight: 700; text-transform: uppercase; color: var(--ink); margin: 0 0 0.75rem 0; border-bottom: 2px solid var(--line); padding-bottom: 0.5rem; display: inline-block; }
     .detail-row { display: flex; justify-content: space-between; font-size: 0.9375rem; padding: 0.25rem 0; gap: 1rem; }
     .detail-label { color: var(--ink-3); font-weight: 500; }
     .detail-value { color: var(--ink); font-weight: 600; text-align: right; }
-    
     .meal-list { list-style: none; padding: 0; margin: 0.5rem 0 0 0; }
-    .meal-list li { 
-      font-size: 0.9375rem; 
-      padding: 0.25rem 0; 
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-    }
-    .meal-list li::before {
-      content: '';
-      display: inline-block;
-      width: 4px; height: 4px;
-      background: var(--red);
-      margin-right: 0.5rem;
-      border-radius: 50%;
-    }
-
-    .meal-detail-box {
-      margin-top: 0.75rem;
-      background: #fffbeb;
-      border: 1px solid #fcd34d;
-      border-left: 4px solid var(--warning);
-      padding: 0.875rem;
-    }
-    .meal-detail-title {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: #92400e;
-      margin: 0 0 0.5rem 0;
-      letter-spacing: 0.03em;
-    }
-    .meal-detail-line {
-      font-size: 0.9375rem;
-      color: var(--ink);
-      margin: 0.125rem 0;
-    }
+    .meal-list li { font-size: 0.9375rem; padding: 0.25rem 0; color: var(--ink); display: flex; align-items: center; }
+    .meal-list li::before { content: ''; display: inline-block; width: 4px; height: 4px; background: var(--red); margin-right: 0.5rem; border-radius: 50%; }
+    .meal-detail-box { margin-top: 0.75rem; background: #fffbeb; border: 1px solid #fcd34d; border-left: 4px solid var(--warning); padding: 0.875rem; }
+    .meal-detail-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 700; text-transform: uppercase; color: #92400e; margin: 0 0 0.5rem 0; letter-spacing: 0.03em; }
+    .meal-detail-line { font-size: 0.9375rem; color: var(--ink); margin: 0.125rem 0; }
     .meal-detail-line strong { font-weight: 700; }
-    .btn-mod-meal {
-      margin-top: 0.75rem;
-      width: 100%;
-      padding: 0.75rem;
-      background: var(--ink);
-      color: #ffffff;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      border: none;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
+    .btn-mod-meal { margin-top: 0.75rem; width: 100%; padding: 0.75rem; background: var(--ink); color: #fff; font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border: none; cursor: pointer; transition: background 0.15s; }
     .btn-mod-meal:hover { background: var(--red); }
     .btn-mod-meal:disabled { opacity: 0.6; cursor: not-allowed; }
-    
-    .dietary-box {
-      margin-top: 0.75rem;
-      background: #fffbeb;
-      border: 1px solid #fcd34d;
-      border-left: 3px solid var(--warning);
-      padding: 0.75rem;
-      font-size: 0.875rem;
-      color: #92400e;
-    }
+    .dietary-box { margin-top: 0.75rem; background: #fffbeb; border: 1px solid #fcd34d; border-left: 3px solid var(--warning); padding: 0.75rem; font-size: 0.875rem; color: #92400e; }
     .dietary-box strong { display: block; text-transform: uppercase; font-size: 0.6875rem; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
-
-    .info-timestamp {
-      display: inline-block;
-      margin-top: 1rem;
-      padding: 0.5rem 1rem;
-      background: #ffffff;
-      border: 1px solid #bfdbfe;
-      border-radius: 999px;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.9375rem;
-      font-weight: 700;
-      color: var(--info);
-      letter-spacing: 0.03em;
-    }
+    .info-timestamp { display: inline-block; margin-top: 1rem; padding: 0.5rem 1rem; background: #fff; border: 1px solid #bfdbfe; border-radius: 999px; font-family: 'Barlow Condensed', sans-serif; font-size: 0.9375rem; font-weight: 700; color: var(--info); letter-spacing: 0.03em; }
     .info-timestamp.success { border-color: #bbf7d0; color: var(--success); }
-
-    .order-info-block {
-      background: #fafafa;
-      border: 1px solid var(--line);
-      padding: 1rem;
-      margin-bottom: 1.5rem;
-    }
-    .order-info-title {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.875rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-3);
-      margin: 0 0 0.5rem 0;
-    }
-
-    .result-actions {
-      padding: 1.5rem;
-      background: #faf9f7;
-      border-top: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-    .btn-action {
-      width: 100%;
-      padding: 1rem;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.125rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      text-align: center;
-      border: none;
-      cursor: pointer;
-      transition: all 0.15s;
-      border-radius: 0;
-    }
-    .btn-confirm { background: var(--success); color: #ffffff; }
+    .order-info-block { background: #fafafa; border: 1px solid var(--line); padding: 1rem; margin-bottom: 1.5rem; }
+    .order-info-title { font-family: 'Barlow Condensed', sans-serif; font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); margin: 0 0 0.5rem 0; }
+    .result-actions { padding: 1.5rem; background: #faf9f7; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.75rem; }
+    .btn-action { width: 100%; padding: 1rem; font-family: 'Barlow Condensed', sans-serif; font-size: 1.125rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; border: none; cursor: pointer; transition: all 0.15s; border-radius: 0; }
+    .btn-confirm { background: var(--success); color: #fff; }
     .btn-confirm:hover { background: #15803d; }
-    
     .btn-cancel { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
-    .btn-cancel:hover { background: var(--ink); color: #ffffff; }
-    
-    .btn-next { background: var(--ink); color: #ffffff; }
+    .btn-cancel:hover { background: var(--ink); color: #fff; }
+    .btn-next { background: var(--ink); color: #fff; }
     .btn-next:hover { background: var(--neutral); }
-
-    .search-results-title {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      margin: 0 0 1rem 0;
-      color: var(--ink);
-    }
-    .search-item {
-      width: 100%;
-      text-align: left;
-      background: #ffffff;
-      border: 1px solid var(--line);
-      padding: 1rem;
-      margin-bottom: 0.5rem;
-      cursor: pointer;
-      transition: all 0.15s;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-radius: 0;
-    }
+    .search-results-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1.5rem; font-weight: 700; text-transform: uppercase; margin: 0 0 1rem 0; color: var(--ink); }
+    .search-item { width: 100%; text-align: left; background: #fff; border: 1px solid var(--line); padding: 1rem; margin-bottom: 0.5rem; cursor: pointer; transition: all 0.15s; display: flex; justify-content: space-between; align-items: center; border-radius: 0; }
     .search-item:hover { border-color: var(--red); background: #fafafa; }
     .search-item-name { font-weight: 700; font-size: 1rem; color: var(--ink); }
     .search-item-status { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-top: 0.25rem; }
     .search-item-status.paid { color: var(--success); }
     .search-item-status.not-paid { color: var(--error); }
     .search-item-price { font-family: 'Barlow Condensed', sans-serif; font-size: 1.25rem; font-weight: 700; color: var(--ink); }
-
-    /* ===== MODALE MODIFICA PASTO ===== */
     .hidden { display: none !important; }
-    .meal-modal-overlay {
-      position: fixed; inset: 0;
-      background: rgba(10, 10, 10, 0.75);
-      z-index: 100;
-      display: flex; align-items: center; justify-content: center;
-      padding: 1rem;
-    }
-    .meal-modal-content {
-      background: #ffffff;
-      width: 100%;
-      max-width: 28rem;
-      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
-      display: flex; flex-direction: column;
-    }
-    .meal-modal-header {
-      padding: 1.25rem 1.5rem;
-      background: var(--ink);
-      color: #ffffff;
-      border-bottom: 4px solid var(--red);
-    }
-    .meal-modal-header h2 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      margin: 0;
-      letter-spacing: 0.03em;
-    }
-    .meal-modal-header p {
-      font-size: 0.875rem;
-      color: #a3a3a3;
-      margin: 0.25rem 0 0 0;
-    }
+
+    .meal-modal-overlay { position: fixed; inset: 0; background: rgba(10,10,10,0.75); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+    .meal-modal-content { background: #fff; width: 100%; max-width: 28rem; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); display: flex; flex-direction: column; }
+    .meal-modal-header { padding: 1.25rem 1.5rem; background: var(--ink); color: #fff; border-bottom: 4px solid var(--red); }
+    .meal-modal-header h2 { font-size: 1.5rem; font-weight: 700; text-transform: uppercase; margin: 0; letter-spacing: 0.03em; }
+    .meal-modal-header p { font-size: 0.875rem; color: #a3a3a3; margin: 0.25rem 0 0 0; }
     .meal-modal-body { padding: 1.5rem; }
-    .meal-modal-label {
-      display: block;
-      font-size: 0.6875rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-2);
-      margin-bottom: 0.5rem;
-    }
-    .meal-modal-select {
-      width: 100%;
-      background: #ffffff;
-      border: 1px solid var(--line);
-      padding: 0.875rem 1rem;
-      font-size: 1rem;
-      font-family: 'Barlow', sans-serif;
-      margin-bottom: 1.25rem;
-      border-radius: 0;
-    }
-    .meal-modal-select:focus {
-      outline: none;
-      border-color: var(--red);
-      box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.08);
-    }
-    .meal-modal-footer {
-      padding: 1rem 1.5rem;
-      background: #faf9f7;
-      border-top: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-    .meal-modal-error {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      color: #991b1b;
-      font-size: 0.875rem;
-      padding: 0.75rem;
-      margin-bottom: 1rem;
-    }
+    .meal-modal-label { display: block; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 0.5rem; }
+    .meal-modal-select { width: 100%; background: #fff; border: 1px solid var(--line); padding: 0.875rem 1rem; font-size: 1rem; font-family: 'Barlow', sans-serif; margin-bottom: 1.25rem; border-radius: 0; }
+    .meal-modal-select:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(200,16,46,0.08); }
+    .meal-modal-footer { padding: 1rem 1.5rem; background: #faf9f7; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.75rem; }
+    .meal-modal-error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; font-size: 0.875rem; padding: 0.75rem; margin-bottom: 1rem; }
 
     /* =========================================================
-       DASHBOARD: tabella con header fisso e body scrollabile
+       DASHBOARD: tabella con header sticky e colgroup
        ========================================================= */
-    .dash-table-wrapper {
-      display: flex;
-      flex-direction: column;
-      height: 70vh; /* Altezza del "riquadro" della tabella */
+    .dash-table-container {
+      max-height: 70vh;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
       border: 1px solid #e5e7eb;
       border-radius: 8px;
-      overflow: hidden;
-      background: #ffffff;
-    }
-
-    .dash-table-header {
-      flex-shrink: 0;
-      overflow: hidden;
-      background: #1f2937;
-    }
-
-    .dash-table-body {
-      flex: 1;
-      overflow-y: auto;
-      overflow-x: auto;
-      overscroll-behavior: contain;
-      -webkit-overflow-scrolling: touch;
+      background: #fff;
       position: relative;
     }
 
-    .dash-table-wrapper table {
-      width: 100%;
-      min-width: 1100px; /* Forza lo scroll orizzontale su mobile */
+    .dash-table {
+      width: 1200px; /* Larghezza totale fissa: forza scroll orizzontale */
+      min-width: 1200px;
       border-collapse: separate;
       border-spacing: 0;
-      table-layout: fixed;
+      table-layout: fixed; /* FONDAMENTALE: larghezze fisse, no auto-calcolo */
     }
 
-    .dash-table-wrapper th,
-    .dash-table-wrapper td {
-      padding: 10px 8px;
-      font-size: 13px;
-      text-align: left;
-      vertical-align: middle;
-      box-sizing: border-box;
-    }
-
-    .dash-table-wrapper th {
-      background: #1f2937;
-      color: #ffffff;
+    .dash-table th {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: #1f2937;
+      color: #fff;
       font-weight: 600;
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
+      padding: 12px 8px;
+      text-align: left;
       border-bottom: 2px solid #374151;
       white-space: nowrap;
+      overflow: hidden;
+      vertical-align: middle;
     }
 
-    .dash-table-wrapper th.col-ruolo   { width: 70px; text-align: center; }
-    .dash-table-wrapper th.col-nome    { width: 200px; }
-    .dash-table-wrapper th.col-club    { width: 150px; }
-    .dash-table-wrapper th.col-citta   { width: 110px; }
-    .dash-table-wrapper th.col-pasti   { width: 200px; }
-    .dash-table-wrapper th.col-maglia  { width: 70px; text-align: center; }
-    .dash-table-wrapper th.col-visita  { width: 130px; text-align: center; }
-    .dash-table-wrapper th.col-quota   { width: 80px; text-align: right; }
-    .dash-table-wrapper th.col-totale  { width: 90px; text-align: right; }
-    .dash-table-wrapper th.col-pagato  { width: 70px; text-align: center; }
-    .dash-table-wrapper th.col-pres    { width: 70px; text-align: center; }
-
-    .dash-table-wrapper td.col-ruolo   { text-align: center; color: #6b7280; }
-    .dash-table-wrapper td.col-maglia  { text-align: center; font-weight: 700; color: #1d4ed8; }
-    .dash-table-wrapper td.col-visita  { text-align: center; color: #4338ca; }
-    .dash-table-wrapper td.col-quota   { text-align: right; }
-    .dash-table-wrapper td.col-totale  { text-align: right; color: #c8102e; font-weight: 700; }
-    .dash-table-wrapper td.col-pagato  { text-align: center; }
-    .dash-table-wrapper td.col-pres    { text-align: center; }
-
-    .dash-table-wrapper tbody tr {
+    .dash-table td {
+      padding: 10px 8px;
+      font-size: 12px;
       border-bottom: 1px solid #f3f4f6;
-    }
-    .dash-table-wrapper tbody tr:hover {
-      background: #f9fafb;
-    }
-    .dash-table-wrapper tbody tr.row-passeggero {
-      font-style: italic;
-      color: #6b7280;
-      background: #fafafa;
-    }
-    .dash-table-wrapper tbody tr.row-passeggero td.col-nome {
-      padding-left: 2rem;
+      vertical-align: top;
+      overflow: hidden;
+      word-break: break-word;
+      overflow-wrap: anywhere;
     }
 
-    /* Ombre ai bordi che indicano "c'è contenuto sopra/sotto" */
-    .scroll-shadow-top::before {
-      content: '';
-      position: sticky;
-      top: 0;
-      display: block;
-      height: 0;
-      box-shadow: inset 0 12px 12px -12px rgba(0,0,0,0.4);
-      z-index: 5;
-      pointer-events: none;
-    }
-    .scroll-shadow-bottom::after {
-      content: '';
-      position: sticky;
-      bottom: 0;
-      display: block;
-      height: 0;
-      box-shadow: inset 0 -12px 12px -12px rgba(0,0,0,0.4);
-      z-index: 5;
-      pointer-events: none;
-    }
+    .dash-table tbody tr:hover { background: #f9fafb; }
+    .dash-table tbody tr.row-passeggero { font-style: italic; color: #6b7280; background: #fafafa; }
+
+    /* Allineamenti specifici per colonna */
+    .dash-table th:nth-child(1), .dash-table td:nth-child(1) { text-align: center; } /* Ruolo */
+    .dash-table th:nth-child(6), .dash-table td:nth-child(6) { text-align: center; font-weight: 700; color: #1d4ed8; } /* Maglia */
+    .dash-table th:nth-child(7), .dash-table td:nth-child(7) { text-align: center; color: #4338ca; } /* Visita */
+    .dash-table th:nth-child(8), .dash-table td:nth-child(8) { text-align: right; } /* Quota */
+    .dash-table th:nth-child(9), .dash-table td:nth-child(9) { text-align: right; color: #c8102e; font-weight: 700; } /* Totale */
+    .dash-table th:nth-child(10), .dash-table td:nth-child(10) { text-align: center; } /* Pagato */
+    .dash-table th:nth-child(11), .dash-table td:nth-child(11) { text-align: center; } /* Pres */
+
+    .badge-yes { display: inline-block; background: #dcfce7; color: #166534; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+    .badge-no  { display: inline-block; background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+    .badge-pres { display: inline-block; background: #dbeafe; color: #1e40af; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+    .badge-pres-no { color: #d1d5db; }
   </style>
 </head>
 
@@ -584,21 +212,14 @@
     <p>Strumenti Organizzatori</p>
   </header>
 
-  <!-- BARRA DI NAVIGAZIONE -->
   <div class="nav-tabs">
     <div class="nav-tab active" onclick="switchView('scanner')" id="tab-scanner">Scanner Ingressi</div>
     <div class="nav-tab" onclick="switchView('dashboard')" id="tab-dashboard">Dashboard</div>
   </div>
 
-  <!-- VISTA SCANNER -->
   <main class="app-container" id="view-scanner">
-    
-    <div id="scannerBox" class="scanner-box">
-      <div id="reader"></div>
-    </div>
-
+    <div id="scannerBox" class="scanner-box"><div id="reader"></div></div>
     <div id="resultBox" class="result-box hidden"></div>
-
     <div id="manualBox" class="manual-box">
       <label class="manual-label">Problemi con il QR? Cerca manualmente:</label>
       <div class="manual-input-group">
@@ -606,10 +227,8 @@
         <button onclick="manualCheckIn()" class="btn-search">Cerca</button>
       </div>
     </div>
-
   </main>
 
-  <!-- VISTA DASHBOARD -->
   <main class="app-container hidden" id="view-dashboard" style="max-width: 100%;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
       
@@ -620,10 +239,8 @@
         </button>
       </div>
 
-      <!-- KPI Cards -->
       <div class="grid grid-cols-4 gap-2 md:gap-4 mb-4 md:mb-8" id="kpi-container"></div>
 
-      <!-- Filtri -->
       <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 mb-6 flex flex-col md:flex-row gap-4">
         <div class="flex-1">
           <label class="block text-xs font-bold text-gray-500 mb-1 uppercase tracking-wider">Cerca Nome o Club</label>
@@ -639,44 +256,44 @@
         </div>
       </div>
 
-      <!-- Tabella con header fisso + body scrollabile -->
-      <div class="dash-table-wrapper mb-8">
-        
-        <!-- HEADER (solo titoli, sempre visibile) -->
-        <div class="dash-table-header" id="dashHeaderWrapper">
-          <table>
-            <thead>
-              <tr>
-                <th class="col-ruolo">Ruolo</th>
-                <th class="col-nome">Nome</th>
-                <th class="col-club">Club</th>
-                <th class="col-citta">Città</th>
-                <th class="col-pasti">Pasti</th>
-                <th class="col-maglia">Maglia</th>
-                <th class="col-visita">Visita</th>
-                <th class="col-quota">Quota</th>
-                <th class="col-totale">Totale</th>
-                <th class="col-pagato">Pagato</th>
-                <th class="col-pres">Pres.</th>
-              </tr>
-            </thead>
-          </table>
-        </div>
-
-        <!-- BODY (scrollabile dentro il riquadro) -->
-        <div class="dash-table-body" id="dashBodyWrapper" onscroll="syncDashScroll()">
-          <table>
-            <tbody id="dashTableBody"></tbody>
-          </table>
-        </div>
-
+      <div class="dash-table-container mb-8">
+        <table class="dash-table">
+          <colgroup>
+            <col style="width: 70px;">   <!-- Ruolo -->
+            <col style="width: 200px;">  <!-- Nome -->
+            <col style="width: 150px;">  <!-- Club -->
+            <col style="width: 110px;">  <!-- Città -->
+            <col style="width: 220px;">  <!-- Pasti -->
+            <col style="width: 70px;">   <!-- Maglia -->
+            <col style="width: 130px;">  <!-- Visita -->
+            <col style="width: 80px;">   <!-- Quota -->
+            <col style="width: 90px;">   <!-- Totale -->
+            <col style="width: 80px;">   <!-- Pagato -->
+            <col style="width: 80px;">   <!-- Pres -->
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Ruolo</th>
+              <th>Nome</th>
+              <th>Club</th>
+              <th>Città</th>
+              <th>Pasti</th>
+              <th>Maglia</th>
+              <th>Visita</th>
+              <th>Quota</th>
+              <th>Totale</th>
+              <th>Pagato</th>
+              <th>Pres.</th>
+            </tr>
+          </thead>
+          <tbody id="dashTableBody"></tbody>
+        </table>
       </div>
 
       <div id="dashLoading" class="text-center py-10 hidden text-gray-500 font-bold">Caricamento dati...</div>
     </div>
   </main>
 
-  <!-- MODALE MODIFICA PASTO -->
   <div id="mealModal" class="hidden meal-modal-overlay">
     <div class="meal-modal-content">
       <div class="meal-modal-header">
@@ -686,9 +303,7 @@
       <div class="meal-modal-body">
         <div id="mealModalError" class="hidden meal-modal-error"></div>
         <label for="mealModalPanino" class="meal-modal-label">Panino</label>
-        <select id="mealModalPanino" class="meal-modal-select">
-          <option value="">— Seleziona —</option>
-        </select>
+        <select id="mealModalPanino" class="meal-modal-select"><option value="">— Seleziona —</option></select>
         <label class="meal-modal-label">Bibita</label>
         <input type="text" class="meal-modal-select" value="Acqua 50cl (inclusa)" readonly style="background:#e5e7eb; cursor:not-allowed; color:#6b7280; margin-bottom: 0;">
       </div>
@@ -700,111 +315,59 @@
   </div>
 
   <script>
-    // ==========================================
-    // CONFIGURAZIONE URL
-    // ==========================================
     const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwrx5s88EV-zuq1FpCWCaqGiUVoRFioebcNEqM6oSLtCuqNoY6Sv_iEBsxhWhcJZJ4B/exec';
     const API_URL_DASHBOARD = 'https://script.google.com/macros/s/AKfycbxuRFVEwSoR0wTWX0DTWAXGfa7WR2MPkrxyD05zzSqwT6LodJ6T5BH-MZwaQKVeUQ1q/exec';
 
-    // ==========================================
-    // GESTIONE SCHEDE (TABS)
-    // ==========================================
     let currentView = 'scanner';
 
     function switchView(view) {
       currentView = view;
-      
       document.getElementById('tab-scanner').classList.remove('active');
       document.getElementById('tab-dashboard').classList.remove('active');
       document.getElementById('tab-' + view).classList.add('active');
-
       if (view === 'scanner') {
         document.getElementById('view-scanner').classList.remove('hidden');
         document.getElementById('view-dashboard').classList.add('hidden');
-        if (!qr.isScanning) {
-          qr.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 250, height: 250 } }, onScanSuccess).catch(console.error);
-        }
+        if (!qr.isScanning) qr.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 250, height: 250 } }, onScanSuccess).catch(console.error);
       } else {
         document.getElementById('view-scanner').classList.add('hidden');
         document.getElementById('view-dashboard').classList.remove('hidden');
-        if (qr.isScanning) {
-          qr.stop().catch(console.error);
-        }
-        if (globalDashboardData.length === 0) {
-          loadDashboardData();
-        }
+        if (qr.isScanning) qr.stop().catch(console.error);
+        if (globalDashboardData.length === 0) loadDashboardData();
       }
     }
 
-    // ==========================================
-    // LOGICA SCANNER (CHECK-IN)
-    // ==========================================
     var PANINI = [];
-    var mealModalCode = '';
-    var mealModalName = '';
-    var mealModalRole = '';
-    var mealModalOldPanino = '';
-    var mealModalIsOpen = false;
-
+    var mealModalCode = '', mealModalName = '', mealModalRole = '', mealModalOldPanino = '', mealModalIsOpen = false;
     const qr = new Html5Qrcode('reader');
-    let lastScanned = '';
-    let lastScanTime = 0;
-    let currentCode = '';
-    let busy = false;
+    let lastScanned = '', lastScanTime = 0, currentCode = '', busy = false;
 
     async function loadMealLists() {
       try {
         const rp = await fetch('panini.txt?v=' + Date.now(), { cache: 'no-cache' });
-        if (rp.ok) {
-          const txt = await rp.text();
-          PANINI = txt.split('\n').map(s => s.trim()).filter(s => s.length > 0);
-        }
+        if (rp.ok) { const txt = await rp.text(); PANINI = txt.split('\n').map(s => s.trim()).filter(s => s.length > 0); }
       } catch (e) { console.warn('panini.txt non caricato:', e); }
-      
-      if (PANINI.length === 0) {
-        PANINI = ['PROSCIUTTO CRUDO E MOZZARELLA', 'PROSCIUTTO COTTO E FORMAGGIO', 'TONNO E POMODORO', 'VEGETARIANO (FORMAGGIO E VERDURE)', 'SALSICCIA E PEPERONI'];
-      }
-
+      if (PANINI.length === 0) PANINI = ['PROSCIUTTO CRUDO E MOZZARELLA', 'PROSCIUTTO COTTO E FORMAGGIO', 'TONNO E POMODORO', 'VEGETARIANO (FORMAGGIO E VERDURE)', 'SALSICCIA E PEPERONI'];
       const selPanino = document.getElementById('mealModalPanino');
       while (selPanino.options.length > 1) selPanino.remove(1);
-      PANINI.forEach(p => {
-        const o = document.createElement('option');
-        o.value = p; o.textContent = p;
-        selPanino.appendChild(o);
-      });
+      PANINI.forEach(p => { const o = document.createElement('option'); o.value = p; o.textContent = p; selPanino.appendChild(o); });
     }
 
-    qr.start(
-      { facingMode: 'environment' },
-      { fps: 10, qrbox: { width: 250, height: 250 } },
-      onScanSuccess
-    ).catch(err => {
-      document.getElementById('scannerBox').innerHTML = 
-        '<div style="color:var(--error); font-size:0.875rem; padding:1rem; text-align:center;">Impossibile accedere alla fotocamera.<br>Usa il campo manuale qui sotto.<br><br><em style="color:var(--ink-3); font-size:0.75rem;">' + err + '</em></div>';
+    qr.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 250, height: 250 } }, onScanSuccess).catch(err => {
+      document.getElementById('scannerBox').innerHTML = '<div style="color:var(--error); font-size:0.875rem; padding:1rem; text-align:center;">Impossibile accedere alla fotocamera.<br>Usa il campo manuale qui sotto.<br><br><em style="color:var(--ink-3); font-size:0.75rem;">' + err + '</em></div>';
     });
 
     async function onScanSuccess(decodedText) {
       if (busy || currentView !== 'scanner') return;
       const now = Date.now();
       if (decodedText === lastScanned && now - lastScanTime < 3000) return;
-      lastScanned = decodedText;
-      lastScanTime = now;
-      currentCode = decodedText;
-      
+      lastScanned = decodedText; lastScanTime = now; currentCode = decodedText;
       try {
         busy = true;
-        const response = await fetch(WEB_APP_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'verify', code: decodedText })
-        });
+        const response = await fetch(WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'verify', code: decodedText }) });
         const result = await response.json();
         showResult(result);
-      } catch (err) {
-        showError('Errore di connessione. Riprova.');
-      } finally {
-        busy = false;
-      }
+      } catch (err) { showError('Errore di connessione. Riprova.'); } finally { busy = false; }
     }
 
     async function manualCheckIn() {
@@ -814,95 +377,54 @@
         busy = true;
         if (query.toUpperCase().startsWith('MGC2027-')) {
           currentCode = query.toUpperCase();
-          const response = await fetch(WEB_APP_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'verify', code: query.toUpperCase() })
-          });
+          const response = await fetch(WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'verify', code: query.toUpperCase() }) });
           const result = await response.json();
           showResult(result);
         } else {
-          const response = await fetch(WEB_APP_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'search', query: query })
-          });
+          const response = await fetch(WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'search', query: query }) });
           const result = await response.json();
           showSearchResults(result);
         }
-      } catch (err) {
-        showError('Errore: ' + err.message);
-      } finally {
-        busy = false;
-      }
+      } catch (err) { showError('Errore: ' + err.message); } finally { busy = false; }
     }
 
     async function verificaDaLista(code) {
       currentCode = code;
       try {
         busy = true;
-        const response = await fetch(WEB_APP_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'verify', code: code })
-        });
+        const response = await fetch(WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'verify', code: code }) });
         const result = await response.json();
         showResult(result);
-      } catch (err) {
-        showError('Errore: ' + err.message);
-      } finally {
-        busy = false;
-      }
+      } catch (err) { showError('Errore: ' + err.message); } finally { busy = false; }
     }
 
     async function confermaIngresso() {
       if (!currentCode || busy) return;
       busy = true;
-      
       const btn = document.getElementById('confirmBtn');
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = 'Registrazione in corso...';
-        btn.style.opacity = '0.7';
-      }
-      
+      if (btn) { btn.disabled = true; btn.textContent = 'Registrazione in corso...'; btn.style.opacity = '0.7'; }
       try {
-        const response = await fetch(WEB_APP_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'confirm', code: currentCode })
-        });
+        const response = await fetch(WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'confirm', code: currentCode }) });
         const result = await response.json();
         showResult(result);
-      } catch (err) {
-        showError('Errore: ' + err.message);
-      } finally {
-        busy = false;
-      }
+      } catch (err) { showError('Errore: ' + err.message); } finally { busy = false; }
     }
 
     function getIcon(type) {
-      const stroke = 'currentColor';
-      if (type === 'ok') return `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
-      if (type === 'clock') return `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`;
-      if (type === 'warning') return `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`;
-      if (type === 'error') return `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`;
-      return `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>`;
+      const s = 'currentColor';
+      if (type === 'ok') return `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="${s}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+      if (type === 'clock') return `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="${s}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`;
+      if (type === 'warning') return `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="${s}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`;
+      if (type === 'error') return `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="${s}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`;
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="${s}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>`;
     }
 
     function renderOrderInfo(result) {
       if (!result.dataIscrizione && !result.modalitaPagamento && !result.dataPagamento) return '';
-      let html = '<div class="order-info-block">';
-      html += '<p class="order-info-title">Dati iscrizione</p>';
-      if (result.dataIscrizione) {
-        html += `<div class="detail-row"><span class="detail-label">Iscritto il</span><span class="detail-value">${result.dataIscrizione}</span></div>`;
-      }
-      if (result.dataPagamento) {
-        html += `<div class="detail-row"><span class="detail-label">Pagamento registrato il</span><span class="detail-value">${result.dataPagamento}</span></div>`;
-      }
-      if (result.modalitaPagamento) {
-        html += `<div class="detail-row"><span class="detail-label">Metodo pagamento</span><span class="detail-value">${result.modalitaPagamento}</span></div>`;
-      }
+      let html = '<div class="order-info-block"><p class="order-info-title">Dati iscrizione</p>';
+      if (result.dataIscrizione) html += `<div class="detail-row"><span class="detail-label">Iscritto il</span><span class="detail-value">${result.dataIscrizione}</span></div>`;
+      if (result.dataPagamento) html += `<div class="detail-row"><span class="detail-label">Pagamento registrato il</span><span class="detail-value">${result.dataPagamento}</span></div>`;
+      if (result.modalitaPagamento) html += `<div class="detail-row"><span class="detail-label">Metodo pagamento</span><span class="detail-value">${result.modalitaPagamento}</span></div>`;
       html += '</div>';
       return html;
     }
@@ -913,17 +435,12 @@
       const code = codeForModal || '';
       const name = nameForModal || '';
       const role = roleLabel || 'Pilota';
-
-      let html = '<div class="meal-detail-box">';
-      html += '<p class="meal-detail-title">🍔 Pranzo Sabato</p>';
+      let html = '<div class="meal-detail-box"><p class="meal-detail-title">🍔 Pranzo Sabato</p>';
       html += `<p class="meal-detail-line">Panino: <strong>${panino}</strong></p>`;
       html += `<p class="meal-detail-line">Bibita: <strong>Acqua 50cl</strong></p>`;
       html += `<p class="meal-detail-line">Frutta: <strong>inclusa</strong></p>`;
       if (code) {
-        const safeCode = code.replace(/'/g, "\\'");
-        const safeName = name.replace(/'/g, "\\'");
-        const safeRole = role.replace(/'/g, "\\'");
-        const safePanino = (details.panino || '').replace(/'/g, "\\'");
+        const safeCode = code.replace(/'/g, "\\'"), safeName = name.replace(/'/g, "\\'"), safeRole = role.replace(/'/g, "\\'"), safePanino = (details.panino || '').replace(/'/g, "\\'");
         html += `<button type="button" class="btn-mod-meal" onclick="openMealModal('${safeCode}','${safeName}','${safeRole}','${safePanino}')">✏️ Modifica panino</button>`;
       }
       html += '</div>';
@@ -932,64 +449,43 @@
 
     function showResult(result) {
       const box = document.getElementById('resultBox');
-      const scannerBox = document.getElementById('scannerBox');
-      const manualBox = document.getElementById('manualBox');
-      
-      scannerBox.classList.add('hidden');
-      manualBox.classList.add('hidden');
+      document.getElementById('scannerBox').classList.add('hidden');
+      document.getElementById('manualBox').classList.add('hidden');
       box.classList.remove('hidden');
-      
       let statusClass, iconType, title;
-      
-      if (result.status === 'ready') { statusClass = 'status-ok'; iconType = 'ok'; title = 'QUOTA VERSATA'; } 
-      else if (result.status === 'ok') { statusClass = 'status-ok'; iconType = 'ok'; title = 'INGRESSO REGISTRATO'; } 
-      else if (result.status === 'not_paid') { statusClass = 'status-error'; iconType = 'error'; title = 'NON PAGATO'; } 
-      else if (result.status === 'already_in') { statusClass = 'status-info'; iconType = 'clock'; title = 'INGRESSO REGISTRATO'; } 
+      if (result.status === 'ready') { statusClass = 'status-ok'; iconType = 'ok'; title = 'QUOTA VERSATA'; }
+      else if (result.status === 'ok') { statusClass = 'status-ok'; iconType = 'ok'; title = 'INGRESSO REGISTRATO'; }
+      else if (result.status === 'not_paid') { statusClass = 'status-error'; iconType = 'error'; title = 'NON PAGATO'; }
+      else if (result.status === 'already_in') { statusClass = 'status-info'; iconType = 'clock'; title = 'INGRESSO REGISTRATO'; }
       else { statusClass = 'status-neutral'; iconType = 'error'; title = 'NON TROVATO'; }
-      
-      let html = `<div class="${statusClass}">`;
-      html += `<div class="result-header"><div class="result-icon">${getIcon(iconType)}</div><h2 class="result-title">${title}</h2>`;
+      let html = `<div class="${statusClass}"><div class="result-header"><div class="result-icon">${getIcon(iconType)}</div><h2 class="result-title">${title}</h2>`;
       if (result.name) html += `<p class="result-name">${result.name}</p>`;
       if (result.status === 'already_in' && result.timestamp) html += `<div class="info-timestamp">Ingresso del ${result.timestamp}</div>`;
       if (result.status === 'ok' && result.timestamp) html += `<div class="info-timestamp success">Ingresso del ${result.timestamp}</div>`;
       if (result.total) html += `<p class="result-total">Totale: <strong>${Number(result.total).toFixed(2).replace('.', ',')} €</strong></p>`;
       html += `</div>`;
-      
       if (result.status === 'ready' || result.status === 'ok' || result.status === 'already_in' || result.status === 'not_paid') {
         html += `<div class="result-details">`;
         html += renderOrderInfo(result);
         const baseCode = (result.baseCode || currentCode || '').replace(/-P$/, '');
-        
         if (result.pilotDetails) {
           html += `<div class="person-block"><div class="person-title">Pilota</div>`;
           if (result.pilotDetails.moto) html += `<div class="detail-row"><span class="detail-label">Moto</span><span class="detail-value">${result.pilotDetails.moto}</span></div>`;
           if (result.pilotDetails.citta) html += `<div class="detail-row"><span class="detail-label">Città</span><span class="detail-value">${result.pilotDetails.citta}</span></div>`;
           if (result.pilotDetails.club) html += `<div class="detail-row"><span class="detail-label">Club</span><span class="detail-value">${result.pilotDetails.club}</span></div>`;
           html += `<div style="height:0.5rem;"></div>`;
-          
-          if (result.pilotDetails.hasMeals) {
-            html += `<ul class="meal-list">`;
-            result.pilotDetails.meals.forEach(m => { html += `<li>${m.label}</li>`; });
-            html += `</ul>`;
-          } else {
-            html += `<p style="font-size:0.875rem; color:var(--ink-3); font-style:italic; margin:0;">Nessun pasto prenotato</p>`;
-          }
+          if (result.pilotDetails.hasMeals) { html += `<ul class="meal-list">`; result.pilotDetails.meals.forEach(m => { html += `<li>${m.label}</li>`; }); html += `</ul>`; }
+          else { html += `<p style="font-size:0.875rem; color:var(--ink-3); font-style:italic; margin:0;">Nessun pasto prenotato</p>`; }
           html += renderMealDetail(result.pilotDetails, 'Pilota', baseCode, result.name || '');
           if (result.pilotDetails.shirt) html += `<div class="detail-row" style="margin-top:0.5rem;"><span class="detail-label">Taglia Maglietta</span><span class="detail-value">${result.pilotDetails.shirt}</span></div>`;
           if (result.pilotDetails.intolleranze) html += `<div class="dietary-box"><strong>Intolleranze / Esigenze</strong>${result.pilotDetails.intolleranze}</div>`;
           html += `</div>`;
         }
-        
         if (result.passengerDetails && result.passengerName) {
           html += `<div class="person-block"><div class="person-title">Passeggero</div>`;
           html += `<p style="font-size:1.125rem; font-weight:700; color:var(--ink); margin:0 0 0.75rem 0;">${result.passengerName}</p>`;
-          if (result.passengerDetails.hasMeals) {
-            html += `<ul class="meal-list">`;
-            result.passengerDetails.meals.forEach(m => { html += `<li>${m.label}</li>`; });
-            html += `</ul>`;
-          } else {
-            html += `<p style="font-size:0.875rem; color:var(--ink-3); font-style:italic; margin:0;">Nessun pasto prenotato</p>`;
-          }
+          if (result.passengerDetails.hasMeals) { html += `<ul class="meal-list">`; result.passengerDetails.meals.forEach(m => { html += `<li>${m.label}</li>`; }); html += `</ul>`; }
+          else { html += `<p style="font-size:0.875rem; color:var(--ink-3); font-style:italic; margin:0;">Nessun pasto prenotato</p>`; }
           html += renderMealDetail(result.passengerDetails, 'Passeggero', baseCode + '-P', result.passengerName || '');
           if (result.passengerDetails.shirt) html += `<div class="detail-row" style="margin-top:0.5rem;"><span class="detail-label">Taglia Maglietta</span><span class="detail-value">${result.passengerDetails.shirt}</span></div>`;
           if (result.passengerDetails.intolleranze) html += `<div class="dietary-box"><strong>Intolleranze / Esigenze</strong>${result.passengerDetails.intolleranze}</div>`;
@@ -997,65 +493,36 @@
         }
         html += `</div>`;
       }
-      
       html += `<div class="result-actions">`;
-      if (result.status === 'ready') {
-        html += `<button id="confirmBtn" onclick="confermaIngresso()" class="btn-action btn-confirm">Conferma Ingresso</button>`;
-        html += `<button onclick="resetScanner()" class="btn-action btn-cancel">Annulla</button>`;
-      } else {
-        html += `<button onclick="resetScanner()" class="btn-action btn-next">Scansiona Prossimo</button>`;
-      }
+      if (result.status === 'ready') { html += `<button id="confirmBtn" onclick="confermaIngresso()" class="btn-action btn-confirm">Conferma Ingresso</button>`; html += `<button onclick="resetScanner()" class="btn-action btn-cancel">Annulla</button>`; }
+      else { html += `<button onclick="resetScanner()" class="btn-action btn-next">Scansiona Prossimo</button>`; }
       html += `</div></div>`;
-      
       box.innerHTML = html;
-      
       if (navigator.vibrate) {
         if (result.status === 'ok') navigator.vibrate([100, 50, 100]);
         else if (result.status === 'ready') navigator.vibrate([50]);
         else navigator.vibrate([300]);
       }
-      
       if (result.status === 'ok') {
-        setTimeout(() => {
-          if (!document.getElementById('resultBox').classList.contains('hidden') && !mealModalIsOpen) {
-            resetScanner();
-          }
-        }, 3000);
+        setTimeout(() => { if (!document.getElementById('resultBox').classList.contains('hidden') && !mealModalIsOpen) resetScanner(); }, 3000);
       }
     }
 
     function showSearchResults(result) {
       const box = document.getElementById('resultBox');
-      const scannerBox = document.getElementById('scannerBox');
-      const manualBox = document.getElementById('manualBox');
-      
-      scannerBox.classList.add('hidden');
-      manualBox.classList.add('hidden');
+      document.getElementById('scannerBox').classList.add('hidden');
+      document.getElementById('manualBox').classList.add('hidden');
       box.classList.remove('hidden');
-      
       if (result.status === 'not_found') {
-        box.innerHTML = `
-          <div class="status-neutral">
-            <div class="result-header">${getIcon('error')}<h2 class="result-title">NON TROVATO</h2></div>
-            <div class="result-details" style="text-align:center;"><p style="color:var(--ink-2);">${result.message}</p></div>
-            <div class="result-actions"><button onclick="resetScanner()" class="btn-action btn-next">Riprova</button></div>
-          </div>
-        `;
+        box.innerHTML = `<div class="status-neutral"><div class="result-header">${getIcon('error')}<h2 class="result-title">NON TROVATO</h2></div><div class="result-details" style="text-align:center;"><p style="color:var(--ink-2);">${result.message}</p></div><div class="result-actions"><button onclick="resetScanner()" class="btn-action btn-next">Riprova</button></div></div>`;
         return;
       }
-      
       if (result.status === 'list') {
-        let html = `<div style="padding: 1.5rem;">`;
-        html += `<h2 class="search-results-title">Trovati ${result.results.length} iscritti</h2>`;
+        let html = `<div style="padding: 1.5rem;"><h2 class="search-results-title">Trovati ${result.results.length} iscritti</h2>`;
         result.results.forEach(r => {
           const statoClass = r.paid ? 'paid' : 'not-paid';
           const statoText = r.paid ? (r.alreadyIn ? 'Presente' : 'Pagato') : 'Non pagato';
-          html += `
-            <button onclick="verificaDaLista('${r.code}')" class="search-item">
-              <div><p class="search-item-name">${r.name}</p><p class="search-item-status ${statoClass}">${statoText}</p></div>
-              <div style="text-align:right;"><p style="font-size:0.65rem; text-transform:uppercase; color:var(--ink-3); margin:0;">Totale</p><p class="search-item-price">${Number(r.total).toFixed(2).replace('.', ',')} €</p></div>
-            </button>
-          `;
+          html += `<button onclick="verificaDaLista('${r.code}')" class="search-item"><div><p class="search-item-name">${r.name}</p><p class="search-item-status ${statoClass}">${statoText}</p></div><div style="text-align:right;"><p style="font-size:0.65rem; text-transform:uppercase; color:var(--ink-3); margin:0;">Totale</p><p class="search-item-price">${Number(r.total).toFixed(2).replace('.', ',')} €</p></div></button>`;
         });
         html += `<button onclick="resetScanner()" class="btn-action btn-cancel" style="margin-top:1rem;">Annulla</button></div>`;
         box.innerHTML = html;
@@ -1064,20 +531,10 @@
 
     function showError(msg) {
       const box = document.getElementById('resultBox');
-      const scannerBox = document.getElementById('scannerBox');
-      const manualBox = document.getElementById('manualBox');
-      
-      scannerBox.classList.add('hidden');
-      manualBox.classList.add('hidden');
+      document.getElementById('scannerBox').classList.add('hidden');
+      document.getElementById('manualBox').classList.add('hidden');
       box.classList.remove('hidden');
-      
-      box.innerHTML = `
-        <div class="status-error">
-          <div class="result-header">${getIcon('error')}<h2 class="result-title">ERRORE</h2></div>
-          <div class="result-details" style="text-align:center;"><p style="color:var(--ink-2);">${msg}</p></div>
-          <div class="result-actions"><button onclick="resetScanner()" class="btn-action btn-next">Riprova</button></div>
-        </div>
-      `;
+      box.innerHTML = `<div class="status-error"><div class="result-header">${getIcon('error')}<h2 class="result-title">ERRORE</h2></div><div class="result-details" style="text-align:center;"><p style="color:var(--ink-2);">${msg}</p></div><div class="result-actions"><button onclick="resetScanner()" class="btn-action btn-next">Riprova</button></div></div>`;
     }
 
     function resetScanner() {
@@ -1085,19 +542,11 @@
       document.getElementById('scannerBox').classList.remove('hidden');
       document.getElementById('manualBox').classList.remove('hidden');
       document.getElementById('manualCode').value = '';
-      lastScanned = '';
-      lastScanTime = 0;
-      currentCode = '';
-      busy = false;
+      lastScanned = ''; lastScanTime = 0; currentCode = ''; busy = false;
     }
 
     function openMealModal(code, name, role, oldPanino) {
-      mealModalCode = code;
-      mealModalName = name;
-      mealModalRole = role;
-      mealModalOldPanino = oldPanino;
-      mealModalIsOpen = true;
-
+      mealModalCode = code; mealModalName = name; mealModalRole = role; mealModalOldPanino = oldPanino; mealModalIsOpen = true;
       document.getElementById('mealModalPerson').textContent = name + ' (' + role + ')';
       document.getElementById('mealModalPanino').value = oldPanino || '';
       document.getElementById('mealModalError').classList.add('hidden');
@@ -1106,130 +555,48 @@
       document.getElementById('mealModal').classList.remove('hidden');
     }
 
-    function closeMealModal() {
-      mealModalIsOpen = false;
-      document.getElementById('mealModal').classList.add('hidden');
-    }
+    function closeMealModal() { mealModalIsOpen = false; document.getElementById('mealModal').classList.add('hidden'); }
 
     async function confirmMealUpdate() {
       const nuovoPanino = document.getElementById('mealModalPanino').value;
       const errBox = document.getElementById('mealModalError');
       const btn = document.getElementById('mealModalConfirm');
-
       errBox.classList.add('hidden');
       if (!nuovoPanino) { errBox.textContent = 'Seleziona il panino.'; errBox.classList.remove('hidden'); return; }
       if (nuovoPanino === mealModalOldPanino) { closeMealModal(); return; }
-
-      btn.disabled = true;
-      btn.textContent = 'Salvataggio...';
-
+      btn.disabled = true; btn.textContent = 'Salvataggio...';
       try {
-        const response = await fetch(WEB_APP_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'updateMeal', code: mealModalCode, panino: nuovoPanino })
-        });
+        const response = await fetch(WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'updateMeal', code: mealModalCode, panino: nuovoPanino }) });
         const result = await response.json();
-
-        if (result.status === 'updated') {
-          closeMealModal();
-          await verificaDaLista(currentCode);
-        } else {
-          errBox.textContent = result.message || 'Errore durante il salvataggio.';
-          errBox.classList.remove('hidden');
-          btn.disabled = false;
-          btn.textContent = 'Conferma Modifica';
-        }
-      } catch (err) {
-        errBox.textContent = 'Errore di connessione: ' + err.message;
-        errBox.classList.remove('hidden');
-        btn.disabled = false;
-        btn.textContent = 'Conferma Modifica';
-      }
+        if (result.status === 'updated') { closeMealModal(); await verificaDaLista(currentCode); }
+        else { errBox.textContent = result.message || 'Errore durante il salvataggio.'; errBox.classList.remove('hidden'); btn.disabled = false; btn.textContent = 'Conferma Modifica'; }
+      } catch (err) { errBox.textContent = 'Errore di connessione: ' + err.message; errBox.classList.remove('hidden'); btn.disabled = false; btn.textContent = 'Conferma Modifica'; }
     }
 
-    // ==========================================
-    // LOGICA DASHBOARD
-    // ==========================================
     let globalDashboardData = [];
-
-    // Sincronizza lo scroll orizzontale tra header e body
-    function syncDashScroll() {
-      const body = document.getElementById('dashBodyWrapper');
-      const header = document.getElementById('dashHeaderWrapper');
-      if (body && header) {
-        header.scrollLeft = body.scrollLeft;
-      }
-      updateScrollShadows();
-    }
-
-    // Mostra/nasconde le ombre ai bordi in base allo scroll
-    function updateScrollShadows() {
-      const body = document.getElementById('dashBodyWrapper');
-      if (!body) return;
-      const isAtTop = body.scrollTop <= 2;
-      const isAtBottom = body.scrollTop + body.clientHeight >= body.scrollHeight - 2;
-      
-      if (isAtTop) body.classList.remove('scroll-shadow-top');
-      else body.classList.add('scroll-shadow-top');
-      
-      if (isAtBottom) body.classList.remove('scroll-shadow-bottom');
-      else body.classList.add('scroll-shadow-bottom');
-    }
 
     async function loadDashboardData() {
       document.getElementById('dashLoading').classList.remove('hidden');
       document.getElementById('dashTableBody').innerHTML = '';
-      
       try {
         const res = await fetch(API_URL_DASHBOARD + '?action=dashboard&t=' + new Date().getTime(), { cache: 'no-store' });
         const json = await res.json();
-        
-        if (json.ok) {
-          globalDashboardData = json.data;
-          calculateDashboardKPI();
-          renderDashboardTable();
-          // Dopo il rendering, aggiorna le ombre
-          setTimeout(updateScrollShadows, 50);
-        } else {
-          alert('Errore dal server: ' + json.message);
-        }
-      } catch (e) {
-        alert('Errore di connessione per la Dashboard. Controlla la rete.');
-      } finally {
-        document.getElementById('dashLoading').classList.add('hidden');
-      }
+        if (json.ok) { globalDashboardData = json.data; calculateDashboardKPI(); renderDashboardTable(); }
+        else { alert('Errore dal server: ' + json.message); }
+      } catch (e) { alert('Errore di connessione per la Dashboard. Controlla la rete.'); } finally { document.getElementById('dashLoading').classList.add('hidden'); }
     }
 
     function calculateDashboardKPI() {
       let piloti = 0, passeggeri = 0, incassato = 0, daIncassare = 0;
-      
       globalDashboardData.forEach(r => {
-        if (r.ruolo === 'Pilota') {
-          piloti++;
-          if (r.pagato) incassato += Number(r.totale) || 0;
-          else daIncassare += Number(r.totale) || 0;
-        }
+        if (r.ruolo === 'Pilota') { piloti++; if (r.pagato) incassato += Number(r.totale) || 0; else daIncassare += Number(r.totale) || 0; }
         if (r.ruolo === 'Passeggero') passeggeri++;
       });
-
       document.getElementById('kpi-container').innerHTML = `
-        <div class="bg-white p-2 md:p-4 rounded-lg shadow-sm border border-gray-200 text-center">
-          <p class="text-[10px] md:text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Piloti</p>
-          <p class="text-lg md:text-3xl font-bold text-gray-800">${piloti}</p>
-        </div>
-        <div class="bg-white p-2 md:p-4 rounded-lg shadow-sm border border-gray-200 text-center">
-          <p class="text-[10px] md:text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Passeggeri</p>
-          <p class="text-lg md:text-3xl font-bold text-gray-800">${passeggeri}</p>
-        </div>
-        <div class="bg-green-50 p-2 md:p-4 rounded-lg shadow-sm border border-green-200 text-center">
-          <p class="text-[10px] md:text-xs font-bold text-green-700 uppercase tracking-wider mb-1">Incassato</p>
-          <p class="text-lg md:text-3xl font-bold text-green-700">€ ${incassato.toFixed(2).replace('.', ',')}</p>
-        </div>
-        <div class="bg-red-50 p-2 md:p-4 rounded-lg shadow-sm border border-red-200 text-center">
-          <p class="text-[10px] md:text-xs font-bold text-red-700 uppercase tracking-wider mb-1">Da Incassare</p>
-          <p class="text-lg md:text-3xl font-bold text-red-700">€ ${daIncassare.toFixed(2).replace('.', ',')}</p>
-        </div>
+        <div class="bg-white p-2 md:p-4 rounded-lg shadow-sm border border-gray-200 text-center"><p class="text-[10px] md:text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Piloti</p><p class="text-lg md:text-3xl font-bold text-gray-800">${piloti}</p></div>
+        <div class="bg-white p-2 md:p-4 rounded-lg shadow-sm border border-gray-200 text-center"><p class="text-[10px] md:text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Passeggeri</p><p class="text-lg md:text-3xl font-bold text-gray-800">${passeggeri}</p></div>
+        <div class="bg-green-50 p-2 md:p-4 rounded-lg shadow-sm border border-green-200 text-center"><p class="text-[10px] md:text-xs font-bold text-green-700 uppercase tracking-wider mb-1">Incassato</p><p class="text-lg md:text-3xl font-bold text-green-700">€ ${incassato.toFixed(2).replace('.', ',')}</p></div>
+        <div class="bg-red-50 p-2 md:p-4 rounded-lg shadow-sm border border-red-200 text-center"><p class="text-[10px] md:text-xs font-bold text-red-700 uppercase tracking-wider mb-1">Da Incassare</p><p class="text-lg md:text-3xl font-bold text-red-700">€ ${daIncassare.toFixed(2).replace('.', ',')}</p></div>
       `;
     }
 
@@ -1237,9 +604,7 @@
       const search = document.getElementById('dashSearchFilter').value.toLowerCase();
       const paidState = document.getElementById('dashPaidFilter').value;
       const tbody = document.getElementById('dashTableBody');
-      
       tbody.innerHTML = '';
-
       const filtered = globalDashboardData.filter(r => {
         const matchName = r.nome.toLowerCase().includes(search) || (r.club && r.club.toLowerCase().includes(search));
         let matchPaid = true;
@@ -1247,42 +612,33 @@
         if (paidState === 'no') matchPaid = !r.pagato;
         return matchName && (paidState === 'all' ? true : matchPaid);
       });
-
       if (filtered.length === 0) {
         tbody.innerHTML = '<tr><td colspan="11" style="text-align:center; padding: 24px; color: #6b7280;">Nessun risultato trovato.</td></tr>';
         return;
       }
-
       filtered.forEach(r => {
         const tr = document.createElement('tr');
         if (r.ruolo === 'Passeggero') tr.className = 'row-passeggero';
-        
         const nomeVis = r.ruolo === 'Passeggero' ? '↳ ' + r.nome : r.nome;
         const magliaVis = (r.maglietta && r.maglietta !== 'no') ? r.maglietta : '-';
         const visitaVis = r.visita || '-';
-        
-        tr.innerHTML = `
-          <td class="col-ruolo">${r.ruolo === 'Pilota' ? 'Pilota' : 'Pass.'}</td>
-          <td class="col-nome">${nomeVis}</td>
-          <td class="col-club">${r.club || '-'}</td>
-          <td class="col-citta">${r.citta || '-'}</td>
-          <td class="col-pasti" style="font-size:11px;">${r.pasti || '-'}</td>
-          <td class="col-maglia">${magliaVis}</td>
-          <td class="col-visita">${visitaVis}</td>
-          <td class="col-quota">€ ${Number(r.quota).toFixed(2).replace('.', ',')}</td>
-          <td class="col-totale">${r.totale !== '' ? '€ ' + Number(r.totale).toFixed(2).replace('.', ',') : ''}</td>
-          <td class="col-pagato">
-            ${r.pagato ? '<span style="display:inline-block;background:#dcfce7;color:#166534;padding:2px 6px;border-radius:4px;font-size:11px;font-weight:700;">Sì</span>' : '<span style="display:inline-block;background:#fee2e2;color:#991b1b;padding:2px 6px;border-radius:4px;font-size:11px;font-weight:700;">No</span>'}
-          </td>
-          <td class="col-pres">
-            ${r.presente ? '<span style="display:inline-block;background:#dbeafe;color:#1e40af;padding:2px 6px;border-radius:4px;font-size:11px;font-weight:700;">Sì</span>' : '<span style="color:#d1d5db;">-</span>'}
-          </td>
-        `;
+        // Costruisco ESATTAMENTE 11 celle nell'ordine dell'header
+        tr.innerHTML =
+          '<td>' + (r.ruolo === 'Pilota' ? 'Pilota' : 'Pass.') + '</td>' +
+          '<td>' + nomeVis + '</td>' +
+          '<td>' + (r.club || '-') + '</td>' +
+          '<td>' + (r.citta || '-') + '</td>' +
+          '<td>' + (r.pasti || '-') + '</td>' +
+          '<td>' + magliaVis + '</td>' +
+          '<td>' + visitaVis + '</td>' +
+          '<td>€ ' + Number(r.quota).toFixed(2).replace('.', ',') + '</td>' +
+          '<td>' + (r.totale !== '' ? '€ ' + Number(r.totale).toFixed(2).replace('.', ',') : '') + '</td>' +
+          '<td>' + (r.pagato ? '<span class="badge-yes">Sì</span>' : '<span class="badge-no">No</span>') + '</td>' +
+          '<td>' + (r.presente ? '<span class="badge-pres">Sì</span>' : '<span class="badge-pres-no">-</span>') + '</td>';
         tbody.appendChild(tr);
       });
     }
 
-    // Inizializzazione
     loadMealLists();
   </script>
 </body>
