@@ -298,7 +298,6 @@
     </div>
   </div>
 
-  <!-- MODALE PASSWORD (visibile all'avvio finché non autenticati) -->
   <div id="passwordModal" class="meal-modal-overlay">
     <div class="meal-modal-content">
       <div class="meal-modal-header">
@@ -317,3 +316,473 @@
   </div>
 
   <script>
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwrx5s88EV-zuq1FpCWCaqGiUVoRFioebcNEqM6oSLtCuqNoY6Sv_iEBsxhWhcJZJ4B/exec';
+    const API_URL_DASHBOARD = 'https://script.google.com/macros/s/AKfycbxuRFVEwSoR0wTWX0DTWAXGfa7WR2MPkrxyD05zzSqwT6LodJ6T5BH-MZwaQKVeUQ1q/exec';
+
+    let currentView = 'scanner';
+    let scannerStarted = false;
+
+    function getStoredPassword() {
+      return sessionStorage.getItem('orgPassword') || '';
+    }
+    function setStoredPassword(pwd) {
+      sessionStorage.setItem('orgPassword', pwd);
+    }
+    function clearStoredPassword() {
+      sessionStorage.removeItem('orgPassword');
+    }
+    function showPasswordModal(errorMsg) {
+      document.getElementById('passwordModal').classList.remove('hidden');
+      document.getElementById('passwordInput').value = '';
+      document.getElementById('passwordError').classList.add('hidden');
+      if (errorMsg) {
+        document.getElementById('passwordError').textContent = errorMsg;
+        document.getElementById('passwordError').classList.remove('hidden');
+      }
+      setTimeout(() => document.getElementById('passwordInput').focus(), 100);
+    }
+    function hidePasswordModal() {
+      document.getElementById('passwordModal').classList.add('hidden');
+    }
+
+    async function submitPassword() {
+      const pwd = document.getElementById('passwordInput').value;
+      if (!pwd) return;
+      const btn = document.getElementById('passwordBtn');
+      btn.disabled = true;
+      btn.textContent = 'Verifica...';
+      try {
+        const res = await fetch(WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'ping', password: pwd })
+        });
+        const result = await res.json();
+        if (result.status === 'ok') {
+          setStoredPassword(pwd);
+          hidePasswordModal();
+          startApp();
+        } else if (result.error === 'UNAUTHORIZED') {
+          showPasswordModal('Password non valida. Riprova.');
+        } else if (result.error === 'SERVER_NOT_CONFIGURED') {
+          showPasswordModal('Server non configurato. Contatta l\'amministratore.');
+        } else {
+          showPasswordModal('Errore: ' + (result.message || 'sconosciuto'));
+        }
+      } catch (e) {
+        showPasswordModal('Errore di connessione. Controlla la rete.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Entra';
+      }
+    }
+
+    async function apiCall(payload) {
+      payload.password = getStoredPassword();
+      const response = await fetch(WEB_APP_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json();
+      if (result.error === 'UNAUTHORIZED') {
+        clearStoredPassword();
+        showPasswordModal('Sessione scaduta. Reinserisci la password.');
+        throw new Error('UNAUTHORIZED');
+      }
+      return result;
+    }
+
+    async function apiDashboardCall() {
+      const pwd = getStoredPassword();
+      const res = await fetch(API_URL_DASHBOARD + '?action=dashboard&t=' + new Date().getTime() + '&password=' + encodeURIComponent(pwd), { cache: 'no-store' });
+      const json = await res.json();
+      if (json.error === 'UNAUTHORIZED') {
+        clearStoredPassword();
+        showPasswordModal('Sessione scaduta. Reinserisci la password.');
+        throw new Error('UNAUTHORIZED');
+      }
+      return json;
+    }
+
+    async function initAuth() {
+      const stored = getStoredPassword();
+      if (!stored) {
+        showPasswordModal();
+        return;
+      }
+      try {
+        const res = await fetch(WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'ping', password: stored })
+        });
+        const result = await res.json();
+        if (result.status === 'ok') {
+          hidePasswordModal();
+          startApp();
+        } else {
+          clearStoredPassword();
+          showPasswordModal(result.error === 'UNAUTHORIZED' ? 'Password non valida.' : 'Errore di autenticazione.');
+        }
+      } catch (e) {
+        showPasswordModal('Errore di connessione.');
+      }
+    }
+
+    function startApp() {
+      loadMealLists();
+      startScanner();
+    }
+
+    function startScanner() {
+      if (scannerStarted) return;
+      scannerStarted = true;
+      qr.start(
+        { facingMode: 'environment' },
+        { fps: 10, qrbox: { width: 250, height: 250 } },
+        onScanSuccess
+      ).catch(err => {
+        document.getElementById('scannerBox').innerHTML = '<div style="color:var(--error); font-size:0.875rem; padding:1rem; text-align:center;">Impossibile accedere alla fotocamera.<br>Usa il campo manuale qui sotto.<br><br><em style="color:var(--ink-3); font-size:0.75rem;">' + err + '</em></div>';
+      });
+    }
+
+    function switchView(view) {
+      currentView = view;
+      document.getElementById('tab-scanner').classList.remove('active');
+      document.getElementById('tab-dashboard').classList.remove('active');
+      document.getElementById('tab-' + view).classList.add('active');
+      if (view === 'scanner') {
+        document.getElementById('view-scanner').classList.remove('hidden');
+        document.getElementById('view-dashboard').classList.add('hidden');
+        if (!qr.isScanning && scannerStarted) {
+          qr.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 250, height: 250 } }, onScanSuccess).catch(console.error);
+        }
+      } else {
+        document.getElementById('view-scanner').classList.add('hidden');
+        document.getElementById('view-dashboard').classList.remove('hidden');
+        if (qr.isScanning) qr.stop().catch(console.error);
+        if (globalDashboardData.length === 0) loadDashboardData();
+      }
+    }
+
+    var PANINI = [];
+    var mealModalCode = '', mealModalName = '', mealModalRole = '', mealModalOldPanino = '', mealModalIsOpen = false;
+    const qr = new Html5Qrcode('reader');
+    let lastScanned = '', lastScanTime = 0, currentCode = '', busy = false;
+
+    async function loadMealLists() {
+      try {
+        const rp = await fetch('panini.txt?v=' + Date.now(), { cache: 'no-cache' });
+        if (rp.ok) { const txt = await rp.text(); PANINI = txt.split('\n').map(s => s.trim()).filter(s => s.length > 0); }
+      } catch (e) { console.warn('panini.txt non caricato:', e); }
+      if (PANINI.length === 0) PANINI = ['PROSCIUTTO CRUDO E MOZZARELLA', 'PROSCIUTTO COTTO E FORMAGGIO', 'TONNO E POMODORO', 'VEGETARIANO (FORMAGGIO E VERDURE)', 'SALSICCIA E PEPERONI'];
+      const selPanino = document.getElementById('mealModalPanino');
+      while (selPanino.options.length > 1) selPanino.remove(1);
+      PANINI.forEach(p => { const o = document.createElement('option'); o.value = p; o.textContent = p; selPanino.appendChild(o); });
+    }
+
+    async function onScanSuccess(decodedText) {
+      if (busy || currentView !== 'scanner') return;
+      const now = Date.now();
+      if (decodedText === lastScanned && now - lastScanTime < 3000) return;
+      lastScanned = decodedText; lastScanTime = now; currentCode = decodedText;
+      try {
+        busy = true;
+        const result = await apiCall({ action: 'verify', code: decodedText });
+        showResult(result);
+      } catch (err) {
+        if (err.message !== 'UNAUTHORIZED') showError('Errore di connessione. Riprova.');
+      } finally {
+        busy = false;
+      }
+    }
+
+    async function manualCheckIn() {
+      const query = document.getElementById('manualCode').value.trim();
+      if (!query || busy) return;
+      try {
+        busy = true;
+        if (query.toUpperCase().startsWith('MGC2027-')) {
+          currentCode = query.toUpperCase();
+          const result = await apiCall({ action: 'verify', code: query.toUpperCase() });
+          showResult(result);
+        } else {
+          const result = await apiCall({ action: 'search', query: query });
+          showSearchResults(result);
+        }
+      } catch (err) {
+        if (err.message !== 'UNAUTHORIZED') showError('Errore: ' + err.message);
+      } finally {
+        busy = false;
+      }
+    }
+
+    async function verificaDaLista(code) {
+      currentCode = code;
+      try {
+        busy = true;
+        const result = await apiCall({ action: 'verify', code: code });
+        showResult(result);
+      } catch (err) {
+        if (err.message !== 'UNAUTHORIZED') showError('Errore: ' + err.message);
+      } finally {
+        busy = false;
+      }
+    }
+
+    async function confermaIngresso() {
+      if (!currentCode || busy) return;
+      busy = true;
+      const btn = document.getElementById('confirmBtn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Registrazione in corso...'; btn.style.opacity = '0.7'; }
+      try {
+        const result = await apiCall({ action: 'confirm', code: currentCode });
+        showResult(result);
+      } catch (err) {
+        if (err.message !== 'UNAUTHORIZED') showError('Errore: ' + err.message);
+      } finally {
+        busy = false;
+      }
+    }
+
+    function getIcon(type) {
+      const s = 'currentColor';
+      if (type === 'ok') return `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="${s}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+      if (type === 'clock') return `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="${s}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`;
+      if (type === 'warning') return `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="${s}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`;
+      if (type === 'error') return `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="${s}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`;
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="${s}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>`;
+    }
+
+    function renderOrderInfo(result) {
+      if (!result.dataIscrizione && !result.modalitaPagamento && !result.dataPagamento) return '';
+      let html = '<div class="order-info-block"><p class="order-info-title">Dati iscrizione</p>';
+      if (result.dataIscrizione) html += `<div class="detail-row"><span class="detail-label">Iscritto il</span><span class="detail-value">${result.dataIscrizione}</span></div>`;
+      if (result.dataPagamento) html += `<div class="detail-row"><span class="detail-label">Pagamento registrato il</span><span class="detail-value">${result.dataPagamento}</span></div>`;
+      if (result.modalitaPagamento) html += `<div class="detail-row"><span class="detail-label">Metodo pagamento</span><span class="detail-value">${result.modalitaPagamento}</span></div>`;
+      html += '</div>';
+      return html;
+    }
+
+    function renderMealDetail(details, roleLabel, codeForModal, nameForModal) {
+      if (!details || !details.pranzoSab) return '';
+      const panino = details.panino || '—';
+      const code = codeForModal || '';
+      const name = nameForModal || '';
+      const role = roleLabel || 'Pilota';
+      let html = '<div class="meal-detail-box"><p class="meal-detail-title">🍔 Pranzo Sabato</p>';
+      html += `<p class="meal-detail-line">Panino: <strong>${panino}</strong></p>`;
+      html += `<p class="meal-detail-line">Bibita: <strong>Acqua 50cl</strong></p>`;
+      html += `<p class="meal-detail-line">Frutta: <strong>inclusa</strong></p>`;
+      if (code) {
+        const safeCode = code.replace(/'/g, "\\'"), safeName = name.replace(/'/g, "\\'"), safeRole = role.replace(/'/g, "\\'"), safePanino = (details.panino || '').replace(/'/g, "\\'");
+        html += `<button type="button" class="btn-mod-meal" onclick="openMealModal('${safeCode}','${safeName}','${safeRole}','${safePanino}')">✏️ Modifica panino</button>`;
+      }
+      html += '</div>';
+      return html;
+    }
+
+    function showResult(result) {
+      const box = document.getElementById('resultBox');
+      document.getElementById('scannerBox').classList.add('hidden');
+      document.getElementById('manualBox').classList.add('hidden');
+      box.classList.remove('hidden');
+      let statusClass, iconType, title;
+      if (result.status === 'ready') { statusClass = 'status-ok'; iconType = 'ok'; title = 'QUOTA VERSATA'; }
+      else if (result.status === 'ok') { statusClass = 'status-ok'; iconType = 'ok'; title = 'INGRESSO REGISTRATO'; }
+      else if (result.status === 'not_paid') { statusClass = 'status-error'; iconType = 'error'; title = 'NON PAGATO'; }
+      else if (result.status === 'already_in') { statusClass = 'status-info'; iconType = 'clock'; title = 'INGRESSO REGISTRATO'; }
+      else { statusClass = 'status-neutral'; iconType = 'error'; title = 'NON TROVATO'; }
+      let html = `<div class="${statusClass}"><div class="result-header"><div class="result-icon">${getIcon(iconType)}</div><h2 class="result-title">${title}</h2>`;
+      if (result.name) html += `<p class="result-name">${result.name}</p>`;
+      if (result.status === 'already_in' && result.timestamp) html += `<div class="info-timestamp">Ingresso del ${result.timestamp}</div>`;
+      if (result.status === 'ok' && result.timestamp) html += `<div class="info-timestamp success">Ingresso del ${result.timestamp}</div>`;
+      if (result.total) html += `<p class="result-total">Totale: <strong>${Number(result.total).toFixed(2).replace('.', ',')} €</strong></p>`;
+      html += `</div>`;
+      if (result.status === 'ready' || result.status === 'ok' || result.status === 'already_in' || result.status === 'not_paid') {
+        html += `<div class="result-details">`;
+        html += renderOrderInfo(result);
+        const baseCode = (result.baseCode || currentCode || '').replace(/-P$/, '');
+        if (result.pilotDetails) {
+          html += `<div class="person-block"><div class="person-title">Pilota</div>`;
+          if (result.pilotDetails.moto) html += `<div class="detail-row"><span class="detail-label">Moto</span><span class="detail-value">${result.pilotDetails.moto}</span></div>`;
+          if (result.pilotDetails.citta) html += `<div class="detail-row"><span class="detail-label">Città</span><span class="detail-value">${result.pilotDetails.citta}</span></div>`;
+          if (result.pilotDetails.club) html += `<div class="detail-row"><span class="detail-label">Club</span><span class="detail-value">${result.pilotDetails.club}</span></div>`;
+          html += `<div style="height:0.5rem;"></div>`;
+          if (result.pilotDetails.hasMeals) { html += `<ul class="meal-list">`; result.pilotDetails.meals.forEach(m => { html += `<li>${m.label}</li>`; }); html += `</ul>`; }
+          else { html += `<p style="font-size:0.875rem; color:var(--ink-3); font-style:italic; margin:0;">Nessun pasto prenotato</p>`; }
+          html += renderMealDetail(result.pilotDetails, 'Pilota', baseCode, result.name || '');
+          if (result.pilotDetails.shirt) html += `<div class="detail-row" style="margin-top:0.5rem;"><span class="detail-label">Taglia Maglietta</span><span class="detail-value">${result.pilotDetails.shirt}</span></div>`;
+          if (result.pilotDetails.intolleranze) html += `<div class="dietary-box"><strong>Intolleranze / Esigenze</strong>${result.pilotDetails.intolleranze}</div>`;
+          html += `</div>`;
+        }
+        if (result.passengerDetails && result.passengerName) {
+          html += `<div class="person-block"><div class="person-title">Passeggero</div>`;
+          html += `<p style="font-size:1.125rem; font-weight:700; color:var(--ink); margin:0 0 0.75rem 0;">${result.passengerName}</p>`;
+          if (result.passengerDetails.hasMeals) { html += `<ul class="meal-list">`; result.passengerDetails.meals.forEach(m => { html += `<li>${m.label}</li>`; }); html += `</ul>`; }
+          else { html += `<p style="font-size:0.875rem; color:var(--ink-3); font-style:italic; margin:0;">Nessun pasto prenotato</p>`; }
+          html += renderMealDetail(result.passengerDetails, 'Passeggero', baseCode + '-P', result.passengerName || '');
+          if (result.passengerDetails.shirt) html += `<div class="detail-row" style="margin-top:0.5rem;"><span class="detail-label">Taglia Maglietta</span><span class="detail-value">${result.passengerDetails.shirt}</span></div>`;
+          if (result.passengerDetails.intolleranze) html += `<div class="dietary-box"><strong>Intolleranze / Esigenze</strong>${result.passengerDetails.intolleranze}</div>`;
+          html += `</div>`;
+        }
+        html += `</div>`;
+      }
+      html += `<div class="result-actions">`;
+      if (result.status === 'ready') { html += `<button id="confirmBtn" onclick="confermaIngresso()" class="btn-action btn-confirm">Conferma Ingresso</button>`; html += `<button onclick="resetScanner()" class="btn-action btn-cancel">Annulla</button>`; }
+      else { html += `<button onclick="resetScanner()" class="btn-action btn-next">Scansiona Prossimo</button>`; }
+      html += `</div></div>`;
+      box.innerHTML = html;
+      if (navigator.vibrate) {
+        if (result.status === 'ok') navigator.vibrate([100, 50, 100]);
+        else if (result.status === 'ready') navigator.vibrate([50]);
+        else navigator.vibrate([300]);
+      }
+      if (result.status === 'ok') {
+        setTimeout(() => { if (!document.getElementById('resultBox').classList.contains('hidden') && !mealModalIsOpen) resetScanner(); }, 3000);
+      }
+    }
+
+    function showSearchResults(result) {
+      const box = document.getElementById('resultBox');
+      document.getElementById('scannerBox').classList.add('hidden');
+      document.getElementById('manualBox').classList.add('hidden');
+      box.classList.remove('hidden');
+      if (result.status === 'not_found') {
+        box.innerHTML = `<div class="status-neutral"><div class="result-header">${getIcon('error')}<h2 class="result-title">NON TROVATO</h2></div><div class="result-details" style="text-align:center;"><p style="color:var(--ink-2);">${result.message}</p></div><div class="result-actions"><button onclick="resetScanner()" class="btn-action btn-next">Riprova</button></div></div>`;
+        return;
+      }
+      if (result.status === 'list') {
+        let html = `<div style="padding: 1.5rem;"><h2 class="search-results-title">Trovati ${result.results.length} iscritti</h2>`;
+        result.results.forEach(r => {
+          const statoClass = r.paid ? 'paid' : 'not-paid';
+          const statoText = r.paid ? (r.alreadyIn ? 'Presente' : 'Pagato') : 'Non pagato';
+          html += `<button onclick="verificaDaLista('${r.code}')" class="search-item"><div><p class="search-item-name">${r.name}</p><p class="search-item-status ${statoClass}">${statoText}</p></div><div style="text-align:right;"><p style="font-size:0.65rem; text-transform:uppercase; color:var(--ink-3); margin:0;">Totale</p><p class="search-item-price">${Number(r.total).toFixed(2).replace('.', ',')} €</p></div></button>`;
+        });
+        html += `<button onclick="resetScanner()" class="btn-action btn-cancel" style="margin-top:1rem;">Annulla</button></div>`;
+        box.innerHTML = html;
+      }
+    }
+
+    function showError(msg) {
+      const box = document.getElementById('resultBox');
+      document.getElementById('scannerBox').classList.add('hidden');
+      document.getElementById('manualBox').classList.add('hidden');
+      box.classList.remove('hidden');
+      box.innerHTML = `<div class="status-error"><div class="result-header">${getIcon('error')}<h2 class="result-title">ERRORE</h2></div><div class="result-details" style="text-align:center;"><p style="color:var(--ink-2);">${msg}</p></div><div class="result-actions"><button onclick="resetScanner()" class="btn-action btn-next">Riprova</button></div></div>`;
+    }
+
+    function resetScanner() {
+      document.getElementById('resultBox').classList.add('hidden');
+      document.getElementById('scannerBox').classList.remove('hidden');
+      document.getElementById('manualBox').classList.remove('hidden');
+      document.getElementById('manualCode').value = '';
+      lastScanned = ''; lastScanTime = 0; currentCode = ''; busy = false;
+    }
+
+    function openMealModal(code, name, role, oldPanino) {
+      mealModalCode = code; mealModalName = name; mealModalRole = role; mealModalOldPanino = oldPanino; mealModalIsOpen = true;
+      document.getElementById('mealModalPerson').textContent = name + ' (' + role + ')';
+      document.getElementById('mealModalPanino').value = oldPanino || '';
+      document.getElementById('mealModalError').classList.add('hidden');
+      document.getElementById('mealModalConfirm').disabled = false;
+      document.getElementById('mealModalConfirm').textContent = 'Conferma Modifica';
+      document.getElementById('mealModal').classList.remove('hidden');
+    }
+
+    function closeMealModal() { mealModalIsOpen = false; document.getElementById('mealModal').classList.add('hidden'); }
+
+    async function confirmMealUpdate() {
+      const nuovoPanino = document.getElementById('mealModalPanino').value;
+      const errBox = document.getElementById('mealModalError');
+      const btn = document.getElementById('mealModalConfirm');
+      errBox.classList.add('hidden');
+      if (!nuovoPanino) { errBox.textContent = 'Seleziona il panino.'; errBox.classList.remove('hidden'); return; }
+      if (nuovoPanino === mealModalOldPanino) { closeMealModal(); return; }
+      btn.disabled = true; btn.textContent = 'Salvataggio...';
+      try {
+        const result = await apiCall({ action: 'updateMeal', code: mealModalCode, panino: nuovoPanino });
+        if (result.status === 'updated') { closeMealModal(); await verificaDaLista(currentCode); }
+        else { errBox.textContent = result.message || 'Errore durante il salvataggio.'; errBox.classList.remove('hidden'); btn.disabled = false; btn.textContent = 'Conferma Modifica'; }
+      } catch (err) {
+        if (err.message !== 'UNAUTHORIZED') {
+          errBox.textContent = 'Errore di connessione: ' + err.message;
+          errBox.classList.remove('hidden');
+        }
+        btn.disabled = false; btn.textContent = 'Conferma Modifica';
+      }
+    }
+
+    let globalDashboardData = [];
+
+    async function loadDashboardData() {
+      document.getElementById('dashLoading').classList.remove('hidden');
+      document.getElementById('dashTableBody').innerHTML = '';
+      try {
+        const json = await apiDashboardCall();
+        if (json.ok) { globalDashboardData = json.data; calculateDashboardKPI(); renderDashboardTable(); }
+        else { alert('Errore dal server: ' + json.message); }
+      } catch (e) {
+        if (e.message !== 'UNAUTHORIZED') alert('Errore di connessione per la Dashboard. Controlla la rete.');
+      } finally {
+        document.getElementById('dashLoading').classList.add('hidden');
+      }
+    }
+
+    function calculateDashboardKPI() {
+      let piloti = 0, passeggeri = 0, incassato = 0, daIncassare = 0;
+      globalDashboardData.forEach(r => {
+        if (r.ruolo === 'Pilota') { piloti++; if (r.pagato) incassato += Number(r.totale) || 0; else daIncassare += Number(r.totale) || 0; }
+        if (r.ruolo === 'Passeggero') passeggeri++;
+      });
+      document.getElementById('kpi-container').innerHTML = `
+        <div class="bg-white p-2 md:p-4 rounded-lg shadow-sm border border-gray-200 text-center"><p class="text-[10px] md:text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Piloti</p><p class="text-lg md:text-3xl font-bold text-gray-800">${piloti}</p></div>
+        <div class="bg-white p-2 md:p-4 rounded-lg shadow-sm border border-gray-200 text-center"><p class="text-[10px] md:text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Passeggeri</p><p class="text-lg md:text-3xl font-bold text-gray-800">${passeggeri}</p></div>
+        <div class="bg-green-50 p-2 md:p-4 rounded-lg shadow-sm border border-green-200 text-center"><p class="text-[10px] md:text-xs font-bold text-green-700 uppercase tracking-wider mb-1">Incassato</p><p class="text-lg md:text-3xl font-bold text-green-700">€ ${incassato.toFixed(2).replace('.', ',')}</p></div>
+        <div class="bg-red-50 p-2 md:p-4 rounded-lg shadow-sm border border-red-200 text-center"><p class="text-[10px] md:text-xs font-bold text-red-700 uppercase tracking-wider mb-1">Da Incassare</p><p class="text-lg md:text-3xl font-bold text-red-700">€ ${daIncassare.toFixed(2).replace('.', ',')}</p></div>
+      `;
+    }
+
+    function renderDashboardTable() {
+      const search = document.getElementById('dashSearchFilter').value.toLowerCase();
+      const paidState = document.getElementById('dashPaidFilter').value;
+      const tbody = document.getElementById('dashTableBody');
+      tbody.innerHTML = '';
+      const filtered = globalDashboardData.filter(r => {
+        const matchName = r.nome.toLowerCase().includes(search) || (r.club && r.club.toLowerCase().includes(search));
+        let matchPaid = true;
+        if (paidState === 'yes') matchPaid = r.pagato;
+        if (paidState === 'no') matchPaid = !r.pagato;
+        return matchName && (paidState === 'all' ? true : matchPaid);
+      });
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center; padding: 24px; color: #6b7280;">Nessun risultato trovato.</td></tr>';
+        return;
+      }
+      filtered.forEach(r => {
+        const tr = document.createElement('tr');
+        if (r.ruolo === 'Passeggero') tr.className = 'row-passeggero';
+        const nomeVis = r.ruolo === 'Passeggero' ? '↳ ' + r.nome : r.nome;
+        const magliaVis = (r.maglietta && r.maglietta !== 'no') ? r.maglietta : '-';
+        const visitaVis = r.visita || '-';
+        tr.innerHTML =
+          '<td>' + (r.ruolo === 'Pilota' ? 'Pilota' : 'Pass.') + '</td>' +
+          '<td>' + nomeVis + '</td>' +
+          '<td>' + (r.club || '-') + '</td>' +
+          '<td>' + (r.citta || '-') + '</td>' +
+          '<td>' + (r.pasti || '-') + '</td>' +
+          '<td>' + magliaVis + '</td>' +
+          '<td>' + visitaVis + '</td>' +
+          '<td>€ ' + Number(r.quota).toFixed(2).replace('.', ',') + '</td>' +
+          '<td>' + (r.totale !== '' ? '€ ' + Number(r.totale).toFixed(2).replace('.', ',') : '') + '</td>' +
+          '<td>' + (r.pagato ? '<span class="badge-yes">Sì</span>' : '<span class="badge-no">No</span>') + '</td>' +
+          '<td>' + (r.presente ? '<span class="badge-pres">Sì</span>' : '<span class="badge-pres-no">-</span>') + '</td>';
+        tbody.appendChild(tr);
+      });
+    }
+
+    initAuth();
+  </script>
+</body>
+</html>
