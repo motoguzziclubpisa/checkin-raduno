@@ -393,9 +393,13 @@
       return result;
     }
 
-    async function apiDashboardCall() {
+   async function apiDashboardCall() {
       const pwd = getStoredPassword();
-      const res = await fetch(API_URL_DASHBOARD + '?action=dashboard&t=' + new Date().getTime() + '&password=' + encodeURIComponent(pwd), { cache: 'no-store' });
+      const res = await fetch(API_URL_DASHBOARD, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'dashboard', password: pwd })
+      });
       const json = await res.json();
       if (json.error === 'UNAUTHORIZED') {
         clearStoredPassword();
